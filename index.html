@@ -3,484 +3,414 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Brayden Berman</title>
-<meta name="description" content="Brayden Berman builds AI workflows and automations: LLM apps, API integrations, data pipelines and Shopify automation. Waterloo, ON.">
+<title>Brayden Berman · AI implementation & automation</title>
+<meta name="description" content="Brayden Berman builds AI tools and business automations, and has run Shopify stores since 2022. Case studies: CarLens, a live AI product, and a Canadian vehicle data pipeline. Waterloo, ON.">
+<link rel="canonical" href="https://bberm.work/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bberm.work/">
+<meta property="og:title" content="Brayden Berman · AI implementation & automation">
+<meta property="og:description" content="I build AI tools and automations that do real work. Live AI product, a tested Canadian vehicle data pipeline, and Shopify stores since 2022.">
+<meta property="og:image" content="https://bberm.work/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0d">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Brayden Berman","jobTitle":"AI Implementation & Automation","url":"https://bberm.work/","email":"mailto:braydenb945@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Waterloo","addressRegion":"ON","addressCountry":"CA"},"sameAs":["https://github.com/Bermmm","https://www.linkedin.com/in/brayden-berman-907437337","https://carlens.ca"],"knowsAbout":["AI implementation","Business automation","LLM applications","API integration","Data pipelines","Shopify"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
 <style>
-/* VOICE  personal site for a builder, calm and technical
-   IDEA   an automation editor: the page behaves like an n8n canvas with a dotted grid, nodes and run logs
-   PICTURE a live Shopify order workflow in the hero that runs when you press Run
-   COLOUR near-black canvas, light ink, indigo for AI and running steps, mint for finished steps
-   TYPE   Geist 500 display + Geist, Geist Mono for node data and logs
-   LAYOUT laptop: title left, workflow canvas right; phone: title, canvas, log stacked */
-:root{color-scheme:dark;--bg:#0c0d10;--dot:#23252c;--panel:#14151a;--panel2:#18191f;--line:#272930;--ink:#f1f1ee;--muted:#a0a2aa;--dim:#6c6f78;--ai:#8b97ff;--ok:#5bd3a2;--warn:#e9b95c;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
+/* VOICE  a personal site, calm and specific: a builder showing his work
+   IDEA   a well-kept engineering notebook: plain pages, ruled margins, real screenshots, nothing decorative
+   PICTURE the CarLens screenshot and the pipeline route; the person up front with portrait and name
+   COLOUR near-black page, warm off-white ink, one indigo for links and the single highlight, mint only for "done"
+   TYPE   Geist 500 display + Geist, Geist Mono for small technical labels
+   LAYOUT laptop: name + portrait across the top, case studies as labelled rows; phone: one column in reading order */
+:root{color-scheme:dark;--bg:#0b0b0d;--bg2:#111114;--panel:#141418;--line:#222328;--line2:#2c2d33;--ink:#ededea;--muted:#9a9ba3;--dim:#6b6c74;--accent:#8b97ff;--ok:#5bd3a2;--warn:#e7b65c;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
-a{color:inherit}
-h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:var(--accent);text-underline-offset:3px}
+img,video{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
 p{margin:0}
-:focus-visible{outline:2px solid var(--ai);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-.grid-bg{background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.3px);background-size:24px 24px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
-.btn:hover{border-color:var(--muted)}
-.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.solid:hover{background:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 .mono{font-family:var(--mono)}
-.pill{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.pill.live{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
-.pill.wip{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
-.pill.oss{color:var(--ai);border-color:color-mix(in srgb,var(--ai) 40%,transparent)}
 
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.logo{font-weight:650;font-size:20px;letter-spacing:-.03em;text-decoration:none}
-.logo span{color:var(--ai)}
-nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center}
-nav ul a{text-decoration:none;color:var(--muted);font-size:15px}
-nav ul a:hover{color:var(--ink)}
-@media(max-width:760px){nav ul li:not(.keep){display:none}}
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+.nav .me{font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav ul a{display:block;padding:10px 10px;color:var(--muted);text-decoration:none;font-size:15px;white-space:nowrap;border-radius:8px}
+.nav ul a:hover{color:var(--ink)}
+.nav .cv{color:var(--ink);border:1px solid var(--line2)}
+@media(max-width:700px){.nav .wrap{flex-wrap:wrap;gap:0;padding-top:6px}.nav .me{width:100%;padding:6px 0 2px}.nav ul{margin:0 -8px;width:calc(100% + 16px)}.nav ul a{padding:10px 8px;font-size:14.5px}}
 
-.hero{padding-block:clamp(36px,5vw,72px) clamp(40px,5vw,80px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:start}
-@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
-.kicker{color:var(--ai);font-size:15px;font-weight:500}
-.hero h1{font-size:clamp(40px,5vw,60px);line-height:1.04;margin-top:14px}
-.lede{color:var(--muted);font-size:18px;margin-top:20px;max-width:34em}
-.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.email{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;color:var(--muted);font-size:15px}
-.email code{font:14px var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:5px 10px;border-radius:7px;user-select:all}
-.copy{font:600 14px var(--sans);color:var(--ai);background:none;border:0;cursor:pointer;min-height:44px;padding:0 6px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:34px}
-.facts div{background:var(--panel);padding:14px 16px}
-.facts b{display:block;font-size:24px;font-weight:600;letter-spacing:-.04em}
-.facts span{font-size:13.5px;color:var(--muted)}
+/* hero */
+.hero{padding-block:clamp(48px,8vw,104px) clamp(40px,6vw,72px);border-bottom:1px solid var(--line)}
+.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center}
+.photo{width:clamp(96px,14vw,148px);aspect-ratio:1;border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line2);display:grid;place-items:center}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .mono-mark{font:600 clamp(30px,4vw,44px)/1 var(--sans);letter-spacing:-.04em;color:var(--muted)}
+.hero h1{font-size:clamp(46px,8vw,96px);letter-spacing:-.05em;line-height:.98}
+.role{margin-top:12px;font-size:clamp(18px,2vw,22px);color:var(--muted);letter-spacing:-.01em}
+.role b{color:var(--ink);font-weight:500}
+@media(max-width:560px){.who{grid-template-columns:1fr}}
+.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(32px,5vw,56px)}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+.intro .lead{font-size:clamp(18px,1.8vw,20px);line-height:1.6;color:#d7d7d3}
+.intro .lead + .lead{margin-top:14px;color:var(--muted);font-size:17px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:transparent;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proof{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.proof li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.proof b{font-size:28px;font-weight:600;letter-spacing:-.045em;white-space:nowrap}
+.proof span{color:var(--muted);font-size:15.5px}
+.proof span strong{color:var(--ink);font-weight:500}
+.email{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-size:15px;color:var(--muted)}
+.email code{font:14px var(--mono);color:var(--ink)}
+.copy{font:600 14px var(--sans);color:var(--accent);background:none;border:0;cursor:pointer;min-height:44px;padding:0 6px}
 
-.canvas{background:color-mix(in srgb,var(--panel) 55%,transparent);border:1px solid var(--line);border-radius:16px;padding:16px}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
-.run{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:9px;border:0;background:var(--ai);color:#0c0d10;font:700 14px var(--sans);cursor:pointer}
-.run:disabled{opacity:.6;cursor:default}
-.chip{font:12.5px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--bg)}
-.flow{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px;grid-template-areas:"a b" "d c" "e f"}
-.flow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-@media(max-width:560px){.flow{grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e" "f";gap:22px}}
-.node{position:relative;z-index:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;transition:border-color .3s,box-shadow .3s,opacity .3s}
-.node .h{display:flex;align-items:center;gap:10px}
-.ic{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:700 12px var(--mono)}
-.node b{display:block;font-size:14.5px;font-weight:600;line-height:1.25}
-.node small{display:block;font-size:12.5px;color:var(--muted)}
-.st{margin-left:auto;font:12px var(--mono);color:var(--dim);white-space:nowrap}
-.io{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font:12.5px var(--mono);color:var(--muted);overflow-wrap:anywhere}
-.node[data-s=done] .st{color:var(--ok)}
-.node[data-s=running]{border-color:var(--ai);box-shadow:0 0 0 4px color-mix(in srgb,var(--ai) 16%,transparent)}
-.node[data-s=running] .st{color:var(--ai)}
-.node[data-s=wait]{opacity:.5}
-.log{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:12.5px/1.85 var(--mono);color:#c2c4cb;min-height:206px}
-.log .hd{display:flex;justify-content:space-between;color:var(--dim);margin-bottom:4px}
-.log .t{color:var(--dim);margin-right:12px}
-.log .k{margin-right:10px}
-.log div{overflow-wrap:anywhere}
-.k.ok{color:var(--ok)}.k.ai{color:var(--ai)}.k.warn{color:var(--warn)}
-.sample{margin-top:10px;font-size:13.5px;color:var(--muted)}
+/* sections */
+section{padding-block:clamp(56px,8vw,104px);border-bottom:1px solid var(--line)}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px)}
+.sec-title h2{font-size:clamp(32px,4.4vw,52px)}
+.sec-title p{color:var(--muted);max-width:30em}
+.kick{font-size:15px;color:var(--accent);margin-bottom:10px}
 
-section{border-top:1px solid var(--line);padding-block:clamp(48px,6vw,88px)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:36px}
-@media(max-width:860px){.head{grid-template-columns:1fr}}
-.head h2{font-size:clamp(30px,3.8vw,44px);line-height:1.06}
-.head p{color:var(--muted);max-width:36em}
-
-.caps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-@media(max-width:980px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.caps{grid-template-columns:1fr}}
-.cap{background:var(--panel);padding:20px 18px;display:grid;gap:8px;align-content:start}
-.cap .ic{width:34px;height:34px}
-.cap h3{font-size:17px;font-weight:600;letter-spacing:-.02em}
-.cap p{font-size:14.5px;color:var(--muted)}
-
-.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-@media(max-width:860px){.ba{grid-template-columns:1fr}}
-.side{border-radius:14px;padding:22px;border:1px solid var(--line);background:var(--panel)}
-.side.after{background:#f1f1ee;color:#111;border-color:#f1f1ee}
-.side .lab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.side.after .lab{color:#555}
-.side .big{font-size:clamp(34px,4vw,46px);font-weight:600;letter-spacing:-.05em;margin-top:6px;line-height:1.1}
-.side .big small{font-size:16px;font-weight:500;letter-spacing:0;color:var(--muted)}
-.side.after .big small{color:#555}
-.side ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
-.side li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;align-items:baseline}
-.side li span{font:12px var(--mono);color:var(--dim)}
-.side.after li span{color:#777}
-.side.after li span.you{color:#4b3fd1;font-weight:600}
-.note{margin-top:14px;font-size:14px;color:var(--muted)}
-
-.builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media(max-width:860px){.builds{grid-template-columns:1fr}}
-.build{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:12px;align-content:start}
-.build .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.build h3{font-size:21px;font-weight:600;letter-spacing:-.025em}
-.build > p{color:var(--muted);font-size:15.5px}
-.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:12.5px var(--mono);color:var(--ink)}
-.route span{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:4px 8px}
-.route i{font-style:normal;color:var(--dim)}
-.route span.ai{border-color:color-mix(in srgb,var(--ai) 50%,transparent);color:var(--ai)}
-.route span.you{border-color:color-mix(in srgb,var(--warn) 50%,transparent);color:var(--warn)}
-.specs{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
-.specs b{color:var(--ink);font-weight:600}
-.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px}
-.links a{color:var(--ai);font-weight:600;text-decoration:none}
+/* case study */
+.shot{margin:0 0 clamp(28px,4vw,44px);border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--bg2)}
+.shot .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font:12.5px var(--mono);color:var(--dim)}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.shot img{width:100%;height:auto;aspect-ratio:1660/856}
+.shot figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.video{margin:0 0 clamp(28px,4vw,44px)}
+.video video{width:100%;border-radius:14px;border:1px solid var(--line2);background:#000}
+.video figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:16px 40px;padding:22px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.row{grid-template-columns:1fr;gap:8px}}
+.row h3{font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.row .body{max-width:44em;color:#cfcfcb}
+.row .body p + p,.row .body p + ul,.row .body ul + p{margin-top:12px}
+.row ul{margin:0;padding-left:18px;display:grid;gap:7px}
+.row li::marker{color:var(--dim)}
+.row strong{color:var(--ink);font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:22px 32px;margin-bottom:12px}
+.metrics b{display:block;font-size:clamp(30px,3.4vw,40px);font-weight:600;letter-spacing:-.05em;line-height:1.05;white-space:nowrap}
+.metrics span{display:block;font-size:14.5px;color:var(--muted);margin-top:4px}
+.src{font:12.5px var(--mono);color:var(--dim)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font:12.5px var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:3px 8px}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-weight:600;font-size:15px}
+.links a{text-decoration:none}
 .links a:hover{text-decoration:underline}
 
-.shop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
-@media(max-width:860px){.shop{grid-template-columns:1fr}}
-.stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:520px){.stores{grid-template-columns:1fr}}
-.store{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:4px;align-content:start}
-.store b{font-size:16px;font-weight:600}
-.store span{font-size:14px;color:var(--muted)}
-.store.job{grid-column:1/-1;border-color:color-mix(in srgb,var(--ok) 35%,var(--line))}
-.did{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
-.did h3{font-size:17px;font-weight:600;margin-bottom:10px}
-.did ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px}
-.did li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
-.did li::before{content:"✓";color:var(--ok);font-weight:700}
-.did p{margin-top:14px;font-size:14px;color:var(--muted)}
+/* pipeline route */
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:clamp(28px,4vw,44px);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+@media(max-width:760px){.route{grid-template-columns:1fr}}
+.stop{padding:20px 18px;background:var(--bg2);position:relative;border-right:1px solid var(--line)}
+.stop:last-child{border-right:0}
+@media(max-width:760px){.stop{border-right:0;border-bottom:1px solid var(--line)}.stop:last-child{border-bottom:0}}
+.stop .n{font:12.5px var(--mono);color:var(--dim)}
+.stop b{display:block;margin-top:6px;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.stop span{display:block;margin-top:4px;font-size:14.5px;color:var(--muted)}
+.stop.hi{background:color-mix(in srgb,var(--accent) 10%,var(--bg2))}
+.stop.hi b{color:var(--accent)}
 
-.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
-@media(max-width:860px){.how{grid-template-columns:1fr 1fr;gap:20px}}
-@media(max-width:520px){.how{grid-template-columns:1fr}}
-.step{padding:0 20px 0 0;display:grid;gap:8px;align-content:start}
-.step .dotrow{display:flex;align-items:center;gap:0}
-.step .dotrow i{width:14px;height:14px;border-radius:50%;background:var(--ai);box-shadow:0 0 0 5px color-mix(in srgb,var(--ai) 18%,transparent);flex:none}
-.step .dotrow em{flex:1;height:2px;background:var(--line);margin-left:10px}
-.step:last-child .dotrow em{visibility:hidden}
-@media(max-width:860px){.step .dotrow em{display:none}}
-.step h3{font-size:17px;font-weight:600;margin-top:8px}
-.step p{font-size:14.5px;color:var(--muted)}
+/* shopify status */
+.status{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.status li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px}
+.status li::before{content:"○";color:var(--dim)}
+.status li.done::before{content:"✓";color:var(--ok);font-weight:700}
+.status li span{color:var(--muted)}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:13px var(--mono)}
+.flowline span{border:1px solid var(--line2);border-radius:7px;padding:5px 9px;color:var(--ink);background:var(--bg2)}
+.flowline i{font-style:normal;color:var(--dim)}
+.flowline .you{border-color:color-mix(in srgb,var(--warn) 55%,transparent);color:var(--warn)}
 
-.timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.timeline li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-@media(max-width:520px){.timeline li{grid-template-columns:1fr;gap:2px}}
-.timeline .w{font:13px var(--mono);color:var(--muted);padding-top:3px;white-space:nowrap}
-.timeline b{font-weight:600}
-.timeline span{display:block;color:var(--muted);font-size:14.5px}
-.bg2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
-@media(max-width:860px){.bg2{grid-template-columns:1fr;gap:32px}}
-.tools h3{font-size:15px;font-weight:600;color:var(--muted);margin-bottom:10px}
-.tools + .tools{margin-top:22px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{font-size:14px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+/* list rows: experiments + experience */
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:12rem minmax(0,1fr) auto;gap:6px 40px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+@media(max-width:760px){.list li{grid-template-columns:1fr;gap:4px}}
+.list .when{font:13.5px var(--mono);color:var(--muted);white-space:nowrap}
+.list b{font-weight:600}
+.list p{color:var(--muted);font-size:15.5px;margin-top:3px;max-width:44em}
+.list .st{font:13px var(--mono);color:var(--muted);white-space:nowrap}
+.list .st.ok{color:var(--ok)}
+.list .st.wip{color:var(--warn)}
+.list a{text-decoration:none;font-weight:600}
+.list a:hover{text-decoration:underline}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.side h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.side p{color:var(--muted);font-size:15.5px}
+.side + .side{margin-top:28px}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15.5px;color:#cfcfcb}
+.check li{display:grid;grid-template-columns:1.4em minmax(0,1fr)}
+.check li::before{content:"✓";color:var(--ok)}
 
-.contact h2{font-size:clamp(38px,6vw,76px);line-height:1;letter-spacing:-.045em;max-width:14em}
-.contact p{color:var(--muted);font-size:18px;max-width:34em;margin-top:18px}
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:22px;color:var(--dim);font-size:14px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* contact */
+.contact h2{font-size:clamp(40px,7vw,84px);letter-spacing:-.05em;line-height:1}
+.contact p{color:var(--muted);font-size:18px;margin-top:18px;max-width:34em}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:24px;color:var(--dim);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><div class="wrap">
-  <a class="logo" href="#top">BERM<span>.</span></a>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="me" href="#top">Brayden Berman</a>
   <ul>
-    <li><a href="#builds">Builds</a></li>
+    <li><a href="#carlens">CarLens</a></li>
+    <li><a href="#pipeline">Data pipeline</a></li>
     <li><a href="#shopify">Shopify</a></li>
-    <li><a href="#how">How I work</a></li>
-    <li class="keep"><a class="btn" href="Brayden_Berman_Resume_AI_Implementation.pdf" target="_blank" rel="noopener">Resume</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a class="cv" href="#contact">Resume</a></li>
   </ul>
 </div></nav>
 
 <main id="top">
-<header class="hero grid-bg">
+<header class="hero">
   <div class="wrap">
-    <div>
-      <p class="kicker">AI implementation &amp; automation · Shopify since 2022</p>
-      <h1>I turn manual work into AI workflows that run on their own.</h1>
-      <p class="lede">I'm Brayden, a builder in Waterloo, ON. I connect LLMs, APIs and the tools a team already uses, keep a person in charge of anything that matters, and hand it off with docs. Press run to watch one work.</p>
-      <div class="ctas">
-        <a class="btn solid" href="#builds">See the builds</a>
-        <a class="btn" href="Brayden_Berman_Resume_AI_Implementation.pdf" target="_blank" rel="noopener">Resume</a>
-        <a class="btn" href="https://github.com/Bermmm" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <div class="email"><span>Email</span><code id="em1">braydenb945@gmail.com</code><button class="copy" type="button" data-copy="em1">Copy</button></div>
-      <div class="facts">
-        <div><b>1</b><span>live AI product</span></div>
-        <div><b>5</b><span>public repos on GitHub</span></div>
-        <div><b>322</b><span>automated tests in one repo</span></div>
+    <div class="who">
+      <div class="photo"><img src="assets/portrait.jpg" alt="Brayden Berman" width="296" height="296" id="portrait"><span class="mono-mark" id="initials" hidden>BB</span></div>
+      <div>
+        <h1>Brayden Berman</h1>
+        <p class="role"><b>AI implementation &amp; automation.</b> Shopify stores since 2022. Waterloo, ON.</p>
       </div>
     </div>
-
-    <div class="canvas" aria-label="Sample Shopify order workflow">
-      <div class="bar">
-        <button class="run" id="run" type="button">▶ Run sample</button>
-        <span class="chip">shopify-order-flow</span>
-        <span class="chip">6 nodes · n8n</span>
+    <div class="intro">
+      <div>
+        <p class="lead">I build AI tools and automations that do real work. I shipped CarLens, a live AI product for Canadian used-car buyers, on my own, and the open-source data pipeline behind its calculators.</p>
+        <p class="lead">Before that I ran Shopify stores and did web and marketing work, so I start with the business problem and check whether the build actually fixed it. I'm looking for a full-time role in AI implementation, business automation or Shopify operations.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#carlens">Read the CarLens case study</a>
+          <a class="btn" href="Brayden_Berman_Resume_AI_Implementation.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        </div>
+        <div class="email"><span>Email</span><code id="em1">braydenb945@gmail.com</code><button class="copy" type="button" data-copy="em1">Copy</button></div>
       </div>
-      <div class="flow" id="flow">
-        <svg id="wires" aria-hidden="true"></svg>
-      </div>
-      <div class="log" id="log" aria-live="polite"></div>
-      <p class="sample">Sample run with a made-up order. I'm building this workflow in n8n now.</p>
+      <ul class="proof" aria-label="Verified highlights">
+        <li><b>Live</b><span><strong>AI product</strong> I built and have run solo since Feb 2025</span></li>
+        <li><b>12,261</b><span><strong>official NRCan fuel ratings</strong> in a tested open-source pipeline</span></li>
+        <li><b>2.3×</b><span><strong>daily search impressions</strong> two weeks after the calculators launched</span></li>
+        <li><b>2022</b><span><strong>running Shopify stores</strong> end to end since then</span></li>
+      </ul>
     </div>
   </div>
 </header>
 
-<section id="what">
+<section id="carlens">
   <div class="wrap">
-    <div class="head">
-      <h2>What I build</h2>
-      <p>Five kinds of work, all of them about removing a manual step without losing control of the result.</p>
+    <div class="sec-title">
+      <div><p class="kick">Case study · Feb 2025 to now</p><h2>CarLens: an AI listing analyzer I built and run</h2></div>
+      <p>Paste a Canadian used-car listing, get a structured report: price check, red flags, questions to ask and a negotiation plan.</p>
     </div>
-    <div class="caps">
-      <div class="cap"><span class="ic" style="background:#22264a;color:#9aa6ff">AI</span><h3>LLM apps</h3><p>Tools that send real data to a model and get structured, checkable output back.</p></div>
-      <div class="cap"><span class="ic" style="background:#2a2a1c;color:#e8c55a">{ }</span><h3>API integrations</h3><p>Connecting services through their APIs so data moves without copy and paste.</p></div>
-      <div class="cap"><span class="ic" style="background:#22303b;color:#6cc4ff">⇄</span><h3>Data pipelines</h3><p>Scripts that pull, clean and reshape data on a schedule, with tests.</p></div>
-      <div class="cap"><span class="ic" style="background:#3a2a1a;color:#e9b95c">✓</span><h3>Agents with approval</h3><p>Agents that do the legwork and stop for a person before anything goes out.</p></div>
-      <div class="cap"><span class="ic" style="background:#1f3029;color:#5bd3a2">S</span><h3>Shopify automation</h3><p>Orders, inventory, tags and customer emails, handled by workflows.</p></div>
+
+    <figure class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>carlens.ca</span></div>
+      <img src="assets/carlens-live.webp" width="1660" height="856" alt="CarLens homepage with a box to paste a used-car listing and a sample report." loading="lazy">
+      <figcaption>The live homepage. Paste a listing URL and the report is generated in one step, with no account needed first.</figcaption>
+    </figure>
+
+    <figure class="video" hidden data-video>
+      <video controls preload="metadata" playsinline><source src="assets/video/carlens-demo.mp4" type="video/mp4"></video>
+      <figcaption>Two-minute walkthrough: one real listing, start to finish.</figcaption>
+    </figure>
+
+    <div class="rows">
+      <div class="row"><h3>Problem</h3><div class="body"><p>Buyers on Kijiji, AutoTrader and Facebook Marketplace have no quick way to check whether a price is fair, whether the car has open recalls, or what to ask the seller before they message them.</p></div></div>
+      <div class="row"><h3>What I built</h3><div class="body">
+        <p>A pipeline that turns one listing URL into one saved report:</p>
+        <ul>
+          <li>Reads the listing and pulls out VIN, year, make, model, price and mileage.</li>
+          <li>Looks up recalls through the NHTSA API and pulls comparable listings for an estimated market value.</li>
+          <li>Sends the listing and that data to an LLM, which returns a fixed JSON structure: score, verdict, price gap, severity-tagged red flags, questions to ask, a negotiation plan and a 5-year cost estimate.</li>
+          <li>Stores every observation of a listing, so price and mileage changes can be tracked over time.</li>
+        </ul>
+        <div class="tags"><span>LLM API</span><span>REST APIs</span><span>Web scraping</span><span>Structured JSON output</span><span>Claude Code</span></div>
+      </div></div>
+      <div class="row"><h3>Technical decisions</h3><div class="body"><ul>
+        <li><strong>Structured output, not free text.</strong> Every report follows the same JSON shape, so it renders the same way, can be stored and can be compared later.</li>
+        <li><strong>Append-only history.</strong> Raw observations are never overwritten. Canonical listings, price and mileage change events and vehicles (keyed by a hashed VIN) are built from them.</li>
+        <li><strong>Real data for facts, the model for judgment.</strong> Recalls and comparable prices come from outside sources; the LLM writes the assessment around them.</li>
+        <li><strong>No account before the first scan.</strong> The sign-up gate was the biggest drop-off, so I removed it.</li>
+      </ul></div></div>
+      <div class="row"><h3>Challenges</h3><div class="body"><ul>
+        <li>NHTSA is a US database, so recall results for Canadian VINs can be incomplete. It's still an open issue.</li>
+        <li>The vehicle-history provider shut down, which left accident and title history without a data source.</li>
+        <li>Scraping comparable listings costs too much to run at higher volume.</li>
+        <li>People signed up but rarely came back. Most people buy a used car once every few years.</li>
+      </ul></div></div>
+      <div class="row"><h3>Results</h3><div class="body">
+        <div class="metrics">
+          <div><b>26 → 12</b><span>average Google position, August to October 2026</span></div>
+          <div><b>250+</b><span>programmatic make, model and year pages</span></div>
+          <div><b>2.3×</b><span>daily search impressions after the calculators launched</span></div>
+        </div>
+        <p class="src">Google Search Console. The 2.3× compares Nov 3–16 with Oct 6 – Nov 2, 2026.</p>
+      </div></div>
+      <div class="row"><h3>What I learned</h3><div class="body"><ul>
+        <li>A general chatbot can do much of what a listing analyzer does. The lasting value is in data you own: listing history and official datasets.</li>
+        <li>Retention follows how often people have the problem. Car buying is rare, so a one-time report is a hard product to grow.</li>
+        <li>When a data source fails, the product has to stop claiming what it can't back up.</li>
+      </ul></div></div>
     </div>
+    <div class="links"><a href="https://carlens.ca" target="_blank" rel="noopener">Visit carlens.ca ↗</a></div>
   </div>
 </section>
 
-<section id="before-after">
+<section id="pipeline">
   <div class="wrap">
-    <div class="head">
-      <h2>One order, before and after</h2>
-      <p>What the hero workflow replaces. I did these steps by hand on my own stores for years.</p>
+    <div class="sec-title">
+      <div><p class="kick">Case study · Nov 2026</p><h2>A tested pipeline for Canadian vehicle data</h2></div>
+      <p>The open-source package behind seven car-cost calculators on CarLens.</p>
     </div>
-    <div class="ba">
-      <div class="side">
-        <div class="lab"><span>Before · by hand</span><span>per order</span></div>
-        <div class="big">5 steps <small>all manual</small></div>
-        <ol>
-          <li><span>step 1</span>Open the order and look for fraud signs</li>
-          <li><span>step 2</span>Tag it in the Shopify admin</li>
-          <li><span>step 3</span>Check stock and decide whether to reorder</li>
-          <li><span>step 4</span>Write the shipping email</li>
-          <li><span>step 5</span>Message the team if something's low</li>
-        </ol>
-      </div>
-      <div class="side after">
-        <div class="lab"><span>After · shopify-order-flow</span><span>n8n + Claude</span></div>
-        <div class="big">1 step <small>approve the email</small></div>
-        <ol>
-          <li><span>auto</span>Webhook fires when the order comes in</li>
-          <li><span>auto</span>Claude rates risk and explains why</li>
-          <li><span>auto</span>Order tagged through the Admin API</li>
-          <li><span>auto</span>Stock checked, low items flagged to Slack</li>
-          <li><span class="you">you</span>Approve the drafted email</li>
-        </ol>
-      </div>
-    </div>
-    <p class="note">In progress. I'll replace the step counts with measured time and cost per order once it runs on real test orders.</p>
-  </div>
-</section>
 
-<section id="builds">
-  <div class="wrap">
-    <div class="head">
-      <h2>Builds</h2>
-      <p>Live products, open-source tools and two agents in progress. Each one says what it is today.</p>
+    <div class="route" role="img" aria-label="Pipeline: official NRCan CSV files, a build script, a JSON lookup of 12,261 ratings, then seven calculators.">
+      <div class="stop"><span class="n">Source</span><b>NRCan CSV files</b><span>Government fuel consumption ratings, 2015 onward</span></div>
+      <div class="stop"><span class="n">Build</span><b>Data script</b><span>Finds the current files from the dataset's catalogue entry</span></div>
+      <div class="stop hi"><span class="n">Output</span><b>12,261 ratings</b><span>11,031 gas and diesel, 1,230 electric, as a JSON lookup</span></div>
+      <div class="stop"><span class="n">Used by</span><b>7 calculators</b><span>Lease, loan, fuel, buyout, affordability and more</span></div>
     </div>
-    <div class="builds" id="buildlist"></div>
+
+    <div class="rows">
+      <div class="row"><h3>Problem</h3><div class="body"><p>Car-cost tools in Canada often use US units or made-up rates, and fuel cost depends on the exact version of a car. The official ratings exist, but as raw government files.</p></div></div>
+      <div class="row"><h3>What I built</h3><div class="body"><p>A TypeScript package with no dependencies: pure functions for lease, loan, lease vs finance, affordability, fuel and EV cost, lease buyout and cost of ownership, plus a script that rebuilds the fuel data from the official files.</p></div></div>
+      <div class="row"><h3>Technical decisions</h3><div class="body"><ul>
+        <li><strong>The script only writes values that appear in the source files.</strong> Nothing is estimated or averaged.</li>
+        <li><strong>It reads the dataset's catalogue to find the current file links,</strong> so it keeps working when NRCan republishes.</li>
+        <li><strong>Tax and interest rates are always inputs.</strong> Ontario HST is a default, not a rule, and no bank rates are built in.</li>
+        <li><strong>Canadian units only:</strong> CAD, km, L/100 km and kWh/100 km.</li>
+      </ul></div></div>
+      <div class="row"><h3>Results</h3><div class="body">
+        <div class="metrics">
+          <div><b>31</b><span>tests against hand-worked examples, to the cent</span></div>
+          <div><b>7</b><span>calculators live on carlens.ca/tools</span></div>
+          <div><b>5.1×</b><span>daily AI-search impressions in the two weeks after launch</span></div>
+        </div>
+        <p class="src">Tests run in the public repo. Impressions from Search Console, Nov 3–16 vs Oct 6 – Nov 2, 2026.</p>
+      </div></div>
+      <div class="row"><h3>What I learned</h3><div class="body"><p>The new pages brought in broad searches like "car loan calculator Ontario" where CarLens ranks on page two or lower, so average position fell from 12 to 18 while impressions rose. More reach at lower positions isn't the same as more clicks.</p></div></div>
+    </div>
+    <div class="links"><a href="https://github.com/Bermmm/canadian-car-calculator" target="_blank" rel="noopener">GitHub repo ↗</a><a href="https://carlens.ca/tools" target="_blank" rel="noopener">Try the calculators ↗</a></div>
   </div>
 </section>
 
 <section id="shopify">
   <div class="wrap">
-    <div class="head">
-      <h2>Running Shopify stores since 2022</h2>
-      <p>I've launched and run my own stores, mostly dropshipped, and managed the Shopify store for an e-bike retailer. That's where most of the automation ideas come from.</p>
+    <div class="sec-title">
+      <div><p class="kick">Implementation project · in progress</p><h2>Shopify order automation</h2></div>
+      <p>Taking the order steps I used to do by hand and turning them into a workflow, with a person approving anything a customer sees.</p>
     </div>
-    <div class="shop">
-      <div class="stores">
-        <div class="store job"><b>EZrides.ca · Shopify store manager</b><span>Canadian e-bike retailer. Ran the store day to day in May 2026.</span></div>
-        <div class="store"><b>Pet products brand</b><span>Dropshipped dog toys, including a throw toy and a water sprinkler.</span></div>
-        <div class="store"><b>Skincare brand</b><span>Acne patches sold direct to consumers.</span></div>
-        <div class="store"><b>Apparel brand</b><span>My own clothing label.</span></div>
-        <div class="store"><b>More test stores</b><span>Smaller launches to test products and suppliers.</span></div>
+    <div class="two">
+      <div class="rows">
+        <div class="row"><h3>Problem</h3><div class="body"><p>On my own stores, every order meant the same five manual steps: check it for fraud signs, tag it, check stock, write the shipping email and tell the team when something ran low.</p></div></div>
+        <div class="row"><h3>Planned workflow</h3><div class="body">
+          <div class="flowline"><span>Order webhook</span><i>→</i><span>LLM risk note</span><i>→</i><span>Tag via Admin API</span><i>→</i><span>Stock check</span><i>→</i><span>Email draft</span><i>→</i><span class="you">I approve</span></div>
+          <p style="margin-top:14px">Built in n8n against a Shopify development store, with the LLM explaining its risk call so a person can check it.</p>
+        </div></div>
+        <div class="row"><h3>Next</h3><div class="body"><p>Run it on test orders, then publish the workflow file, a short screen recording, and measured time and cost per order. Until then there are no results on this page.</p></div></div>
       </div>
-      <div class="did">
-        <h3>What I handled, end to end</h3>
-        <ul>
-          <li>Theme setup and customization</li>
-          <li>Product catalogue and inventory organization</li>
-          <li>Supplier and dropship fulfillment</li>
-          <li>Customer and order email flows</li>
-          <li>Checkout setup</li>
-          <li>Paid ads and product creative</li>
-        </ul>
+      <div>
+        <div class="side"><h3>Status today</h3>
+          <ul class="status">
+            <li class="done">Steps mapped from how I ran my own stores</li>
+            <li class="done">Workflow designed: nodes, inputs and approval point</li>
+            <li>Built in n8n</li>
+            <li>Tested on a Shopify development store</li>
+            <li>Time and cost per order measured</li>
+          </ul>
+        </div>
+        <div class="side"><h3>Shopify since 2022</h3>
+          <p>I've launched and run my own stores, mostly dropshipped: a pet products brand, a skincare brand and an apparel label. In May 2026 I managed the Shopify store for EZrides.ca, a Canadian e-bike retailer.</p>
+          <ul class="check" style="margin-top:14px">
+            <li>Theme setup and customization</li>
+            <li>Product catalogue and inventory</li>
+            <li>Supplier and dropship fulfillment</li>
+            <li>Order and customer email flows</li>
+            <li>Checkout setup and paid ads</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="how">
+<section id="experiments">
   <div class="wrap">
-    <div class="head">
-      <h2>How I work</h2>
-      <p>The build is the middle of the job. The part companies remember is whether people still use it a month later.</p>
-    </div>
-    <div class="how">
-      <div class="step"><div class="dotrow"><i></i><em></em></div><h3>Map the manual process</h3><p>Sit with whoever does the work and write down every step, tool and decision.</p></div>
-      <div class="step"><div class="dotrow"><i></i><em></em></div><h3>Build with a person in charge</h3><p>Automate the repetitive steps; anything customer-facing waits for approval.</p></div>
-      <div class="step"><div class="dotrow"><i></i><em></em></div><h3>Measure it</h3><p>Time saved, cost per run and what fails, so the result is a number, not a feeling.</p></div>
-      <div class="step"><div class="dotrow"><i></i><em></em></div><h3>Hand it off</h3><p>A README, a runbook for when it breaks, and a walkthrough for the team.</p></div>
-    </div>
+    <div class="sec-title"><div><h2>Smaller tools and experiments</h2></div><p>Shipped side tools and work that isn't finished yet. Each one says where it stands.</p></div>
+    <ul class="list">
+      <li><span class="when">Nov 2026</span><div><b>gsc-striking-distance</b><p>Python tool that turns a Search Console export into a ranked list of pages close to page one. One file, no installs, no API keys.</p></div><a href="https://github.com/Bermmm/gsc-striking-distance" target="_blank" rel="noopener">Repo ↗</a></li>
+      <li><span class="when">Nov 2026</span><div><b>job-autopilot</b> <span class="st wip">· early</span><p>An agent for my own job search: find postings, score fit with a reason, draft cover letters only from facts on my resume, and wait for my approval before anything is sent. Planning stage so far.</p></div><a href="https://github.com/Bermmm/job-autopilot" target="_blank" rel="noopener">Repo ↗</a></li>
+      <li><span class="when">Nov 2026</span><div><b>This site</b><p>Plain HTML and CSS with no framework or build step, hosted on Cloudflare Pages.</p></div><a href="https://github.com/Bermmm/bberm.work" target="_blank" rel="noopener">Repo ↗</a></li>
+    </ul>
   </div>
 </section>
 
-<section id="background">
-  <div class="wrap bg2">
+<section id="experience">
+  <div class="wrap two">
     <div>
-      <div class="head" style="grid-template-columns:1fr;margin-bottom:20px"><h2>Background</h2></div>
-      <ol class="timeline">
-        <li><span class="w">Feb 2025 – now</span><div><b>CarLens · Founder &amp; builder</b><span>AI used-car listing analyzer for Canadian buyers.</span></div></li>
-        <li><span class="w">Oct 2025 – now</span><div><b>Freelance · web, SEO &amp; AI search</b><span>Prototyped GetSurfaced, an AI-visibility audit tool.</span></div></li>
-        <li><span class="w">Sep 2025 – May 2026</span><div><b>Current Media · web designer</b><span>Agency site and Sanity CMS integration.</span></div></li>
-        <li><span class="w">Jun 2023 – Aug 2025</span><div><b>Zauber International Leasing · digital &amp; web</b><span>WordPress lead-gen site and campaigns.</span></div></li>
-        <li><span class="w">Jun 2026</span><div><b>Conestoga College</b><span>Advertising &amp; Marketing Communications certificate.</span></div></li>
-      </ol>
+      <div class="sec-title"><h2>Experience</h2></div>
+      <ul class="list">
+        <li><span class="when">Feb 2025 – now</span><div><b>CarLens · Founder &amp; builder</b><p>Built and run the product, its data model and its growth on my own.</p></div><span></span></li>
+        <li><span class="when">Oct 2025 – now</span><div><b>Freelance · web, SEO &amp; AI search</b><p>Prototyped GetSurfaced, an audit tool that shows a business where it's missing from Google and AI answers.</p></div><span></span></li>
+        <li><span class="when">2022 – now</span><div><b>Independent Shopify stores · owner &amp; operator</b><p>Pet products, skincare and apparel stores run end to end.</p></div><span></span></li>
+        <li><span class="when">May 2026</span><div><b>EZrides.ca · Shopify store manager</b><p>Ran the store day to day for a Canadian e-bike retailer.</p></div><span></span></li>
+        <li><span class="when">Sep 2025 – May 2026</span><div><b>Current Media · web designer &amp; content producer</b><p>Built the agency's site and set up a Sanity CMS so staff publish without a developer.</p></div><span></span></li>
+        <li><span class="when">Jun 2023 – Aug 2025</span><div><b>Zauber International Leasing · digital marketing &amp; web</b><p>Built and ran the WordPress lead-generation site and coordinated campaigns.</p></div><span></span></li>
+      </ul>
     </div>
     <div>
-      <div class="tools"><h3>AI &amp; automation</h3><div class="tags"><span>LLM APIs</span><span>Structured outputs</span><span>AI agents</span><span>n8n</span><span>REST APIs</span><span>Web scraping</span><span>Data pipelines</span><span>Automated tests</span><span>Claude Code</span></div></div>
-      <div class="tools"><h3>Code &amp; platforms</h3><div class="tags"><span>Python</span><span>TypeScript / React</span><span>HTML / CSS</span><span>Shopify</span><span>GitHub</span><span>Cloudflare</span><span>Sanity CMS</span><span>WordPress</span></div></div>
-      <div class="tools"><h3>Business</h3><div class="tags"><span>SEO / AEO</span><span>GA4</span><span>Search Console</span><span>Meta Ads</span><span>Copywriting</span></div></div>
+      <div class="side"><h3>Education &amp; certifications</h3><p>Conestoga College, Advertising &amp; Marketing Communications certificate (Jun 2026). Google Ads Search and Google Analytics certifications (Sep 2026). HubSpot Inbound Marketing (Oct 2026).</p></div>
+      <div class="side"><h3>Tools I use</h3><p>Claude Code, LLM APIs, n8n, REST APIs, Python, TypeScript, Shopify, GitHub, Cloudflare, Sanity CMS, WordPress, GA4 and Search Console.</p></div>
+      <div class="side"><h3>How I work</h3><p>Map the manual process with the person who does it, automate the repetitive parts, keep a person approving anything customer-facing, measure time and cost, and hand off with a README and a runbook.</p></div>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2>Have a process that eats hours every week?</h2>
-    <p>I'm looking for AI implementation, automation and Shopify roles in Waterloo, the GTA or remote. Email is the fastest way to reach me.</p>
-    <div class="email" style="margin-top:24px"><code id="em2">braydenb945@gmail.com</code><button class="copy" type="button" data-copy="em2">Copy email</button></div>
+    <h2>Let's talk.</h2>
+    <p>I'm looking for full-time roles in AI implementation, business automation or Shopify operations, in Waterloo, the GTA or remote.</p>
+    <div class="email" style="margin-top:22px"><code id="em2">braydenb945@gmail.com</code><button class="copy" type="button" data-copy="em2">Copy email</button></div>
     <div class="ctas">
-      <a class="btn solid" href="Brayden_Berman_Resume_AI_Implementation.pdf" target="_blank" rel="noopener">AI implementation resume</a>
-      <a class="btn" href="Brayden_Berman_Resume.pdf" target="_blank" rel="noopener">Marketing &amp; e-commerce resume</a>
+      <a class="btn primary" href="Brayden_Berman_Resume_AI_Implementation.pdf" target="_blank" rel="noopener">AI implementation resume</a>
+      <a class="btn" href="Brayden_Berman_Resume_Shopify_Ecommerce.pdf" target="_blank" rel="noopener">Shopify &amp; e-commerce resume</a>
       <a class="btn" href="https://www.linkedin.com/in/brayden-berman-907437337" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/Bermmm" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>Brayden Berman · Waterloo, ON</span><span>Built with Claude Code · hosted on Cloudflare</span></div></footer>
+<footer><div class="wrap"><span>Brayden Berman · Waterloo, ON</span><span>Plain HTML on Cloudflare Pages</span></div></footer>
 
 <script>
 {
-  const nodes = [
-    { id: "a", ic: "⇣", bg: "#22303b", fg: "#6cc4ff", t: "New order", s: "Shopify webhook", io: "orders/create · #1042 · 2 items", dur: "0.1s" },
-    { id: "b", ic: "AI", bg: "#22264a", fg: "#9aa6ff", t: "Check risk", s: "Claude API", io: "risk: low · billing matches shipping", dur: "1.9s" },
-    { id: "c", ic: "#", bg: "#2a2a1c", fg: "#e8c55a", t: "Tag order", s: "Shopify Admin API", io: "tags: low-risk, ship-today", dur: "0.4s" },
-    { id: "d", ic: "▤", bg: "#1f3029", fg: "#5bd3a2", t: "Check stock", s: "Inventory levels", io: "throw toy: 6 left · below 10", dur: "0.3s" },
-    { id: "e", ic: "✉", bg: "#3a2420", fg: "#ff9070", t: "Draft email", s: "Gmail · you approve", io: "shipping update saved as draft", dur: "1.2s" },
-    { id: "f", ic: "⚑", bg: "#2b2b2b", fg: "#cccccc", t: "Alert team", s: "Slack", io: "#ops: reorder throw toy", dur: "0.2s" }
-  ];
-  const logs = [
-    ["ok", "trigger", "orders/create · order #1042 · $48.97"],
-    ["ai", "claude", "risk=low · \"billing and shipping match, returning customer\""],
-    ["ok", "shopify", "PUT /orders/1042 · tags added · 200 OK"],
-    ["warn", "stock", "throw toy at 6 units · reorder point is 10"],
-    ["ai", "claude", "drafted shipping email · waiting for approval"],
-    ["ok", "slack", "posted to #ops · run done in 4.1s"]
-  ];
-  const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const flow = document.getElementById("flow");
-  const wires = document.getElementById("wires");
-  const log = document.getElementById("log");
-  const runBtn = document.getElementById("run");
-  flow.insertAdjacentHTML("beforeend", nodes.map(n =>
-    `<div class="node" id="n-${n.id}" style="grid-area:${n.id}" data-s="done"><div class="h"><span class="ic" style="background:${n.bg};color:${n.fg}">${esc(n.ic)}</span><div><b>${esc(n.t)}</b><small>${esc(n.s)}</small></div><span class="st">✓ ${esc(n.dur)}</span></div><div class="io">${esc(n.io)}</div></div>`).join(""));
-  const times = ["16:04:01.12", "16:04:03.05", "16:04:03.48", "16:04:03.79", "16:04:05.01", "16:04:05.22"];
-  const logLine = i => `<div><span class="t">${times[i]}</span><span class="k ${logs[i][0]}">${esc(logs[i][1])}</span>${esc(logs[i][2])}</div>`;
-  const logHead = `<div class="hd"><span>Run log · sample data</span><span>run #0042</span></div>`;
-  log.innerHTML = logHead + logs.map((_, i) => logLine(i)).join("");
+  const img = document.getElementById("portrait");
+  const initials = document.getElementById("initials");
+  const noPhoto = () => { img.remove(); initials.hidden = false; };
+  if (img.complete && img.naturalWidth === 0) noPhoto(); else img.addEventListener("error", noPhoto);
 
-  const drawWires = () => {
-    const box = flow.getBoundingClientRect();
-    let out = "";
-    for (let i = 0; i < nodes.length - 1; i++) {
-      const A = document.getElementById("n-" + nodes[i].id).getBoundingClientRect();
-      const B = document.getElementById("n-" + nodes[i + 1].id).getBoundingClientRect();
-      const st = document.getElementById("n-" + nodes[i + 1].id).dataset.s;
-      const col = st === "done" ? "var(--ok)" : st === "running" ? "var(--ai)" : "var(--line)";
-      const dash = st === "running" ? ' stroke-dasharray="6 6"' : "";
-      let d;
-      if (Math.abs((A.top + A.bottom) / 2 - (B.top + B.bottom) / 2) < 10) {
-        const y = (A.top + A.bottom) / 2 - box.top;
-        const x1 = (B.left > A.left ? A.right : A.left) - box.left;
-        const x2 = (B.left > A.left ? B.left : B.right) - box.left;
-        d = `M${x1} ${y} H${x2}`;
-      } else {
-        const x1 = (A.left + A.right) / 2 - box.left, y1 = A.bottom - box.top;
-        const x2 = (B.left + B.right) / 2 - box.left, y2 = B.top - box.top;
-        const my = (y1 + y2) / 2;
-        d = `M${x1} ${y1} C${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`;
-      }
-      out += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2"${dash}/>`;
-    }
-    wires.innerHTML = out;
-  };
-  const wireObs = new ResizeObserver(drawWires);
-  wireObs.observe(flow);
-
-  const setState = (i, s) => {
-    const el = document.getElementById("n-" + nodes[i].id);
-    el.dataset.s = s;
-    el.querySelector(".st").textContent = s === "done" ? "✓ " + nodes[i].dur : s === "running" ? "● running" : "waiting";
-  };
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
-  runBtn.addEventListener("click", async () => {
-    runBtn.disabled = true;
-    nodes.forEach((_, i) => setState(i, "wait"));
-    log.innerHTML = logHead;
-    drawWires();
-    for (let i = 0; i < nodes.length; i++) {
-      setState(i, "running"); drawWires();
-      await wait(i === 1 || i === 4 ? 1100 : 550);
-      setState(i, "done"); drawWires();
-      log.insertAdjacentHTML("beforeend", logLine(i));
-    }
-    runBtn.disabled = false;
+  document.querySelectorAll("[data-video]").forEach(fig => {
+    const v = fig.querySelector("video");
+    const show = () => { fig.hidden = false; };
+    v.addEventListener("loadedmetadata", show);
+    if (v.readyState >= 1) show();
   });
-
-  const builds = [
-    { st: "live", stl: "Live", t: "CarLens AI listing analyzer", d: "Paste a Canadian used-car listing and get a structured report: price check, red flags, questions to ask, a negotiation script and a 5-year cost.",
-      r: [["listing URL"], ["scrape"], ["NHTSA recall API"], ["LLM analysis", "ai"], ["JSON report"]], sp: [["Stack", "LLM API · REST APIs · scraping"]],
-      l: [["carlens.ca", "https://carlens.ca"]] },
-    { st: "oss", stl: "Open source", t: "canadian-car-calculator", d: "Seven car-cost calculators for Canadian buyers, backed by a script that downloads and converts official government fuel data.",
-      r: [["NRCan CSVs"], ["data script"], ["JSON lookup"], ["7 calculators"]], sp: [["12K+", "fuel ratings"], ["322", "automated tests"], ["2.3×", "daily search impressions after launch"]],
-      l: [["GitHub repo", "https://github.com/Bermmm/canadian-car-calculator"], ["Try it", "https://carlens.ca/tools"]] },
-    { st: "wip", stl: "In progress", t: "job-autopilot", d: "A local-first agent that finds new job postings, scores fit with a reason for each score, drafts cover letters only from facts on my resume and tracks every application.",
-      r: [["job postings"], ["fit score + reason", "ai"], ["cover letter draft", "ai"], ["I approve", "you"], ["tracker"]], sp: [["Rule", "nothing is sent without my approval"]],
-      l: [["GitHub repo", "https://github.com/Bermmm/job-autopilot"]] },
-    { st: "wip", stl: "In progress", t: "ai-search-visibility-index", d: "A weekly index of which brands AI assistants recommend for Canada-first questions, with the raw answers and the method published openly.",
-      r: [["fixed questions"], ["AI assistants", "ai"], ["raw answers saved"], ["brand counts"]], sp: [["Schedule", "weekly"], ["Data", "open"]],
-      l: [["GitHub repo", "https://github.com/Bermmm/ai-search-visibility-index"]] },
-    { st: "oss", stl: "Open source", t: "gsc-striking-distance", d: "Turns a Google Search Console export into a ranked list of pages that are close to page one, sorted by the clicks they're missing.",
-      r: [["GSC export"], ["Python CLI"], ["ranked fix list"]], sp: [["One file", "no installs, no API keys"]],
-      l: [["GitHub repo", "https://github.com/Bermmm/gsc-striking-distance"]] },
-    { st: "wip", stl: "In progress", t: "shopify-order-flow", d: "The workflow in the hero: new Shopify orders checked for risk, tagged, stock-checked and answered with a drafted email, in n8n.",
-      r: [["order webhook"], ["risk check", "ai"], ["tag + stock"], ["email draft", "ai"], ["I approve", "you"]], sp: [["Built in", "n8n · Claude · Shopify Admin API"]],
-      l: [["See it run", "#top"]] }
-  ];
-  document.getElementById("buildlist").innerHTML = builds.map(b => `
-    <article class="build">
-      <div class="top"><h3>${esc(b.t)}</h3><span class="pill ${b.st}">${esc(b.stl)}</span></div>
-      <p>${esc(b.d)}</p>
-      <div class="route">${b.r.map((x, i) => (i ? "<i>→</i>" : "") + `<span class="${x[1] || ""}">${esc(x[0])}</span>`).join("")}</div>
-      <div class="specs">${b.sp.map(s => `<span><b>${esc(s[0])}</b> ${esc(s[1])}</span>`).join("")}</div>
-      <div class="links">${b.l.map(x => `<a href="${esc(x[1])}"${x[1].startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${esc(x[0])} ${x[1].startsWith("#") ? "↑" : "↗"}</a>`).join("")}</div>
-    </article>`).join("");
 
   document.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("click", () => {
     const node = document.getElementById(btn.dataset.copy), orig = btn.textContent;
-    const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = orig, 1600); };
-    const fallback = () => { const r = document.createRange(); r.selectNodeContents(node); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected"; setTimeout(() => btn.textContent = orig, 1600); };
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => { btn.textContent = orig; }, 1600); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(node); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected"; setTimeout(() => { btn.textContent = orig; }, 1600); };
     try { navigator.clipboard.writeText(node.textContent.trim()).then(done, fallback); } catch (e) { fallback(); }
   }));
 }

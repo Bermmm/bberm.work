@@ -1,44 +1,46 @@
 # bberm.work
 
-Portfolio site for **Brayden Berman**, a growth marketer and AI automation builder in Waterloo, ON.
+Personal site of **Brayden Berman**: AI implementation and automation, and Shopify stores since 2022. Waterloo, ON.
 
 **Live:** [bberm.work](https://bberm.work)
 
-![Homepage preview](og-cover.png)
+![Social preview](og-cover.png)
 
 ## What's on it
 
-- **A candidate report.** The hero is styled like the used-car listing reports from [CarLens](https://carlens.ca), applied to me: verdict, strong points, red flags and a question to ask.
-- **The CarLens case study.** One growth chart built from real Google Search Console data (Aug–Nov 2026): average position improved from 26 to 12 between August and October, then daily search impressions rose 2.3× and AI-search impressions 5× in the two weeks after the calculator launch. It also covers what *hasn't* worked yet, like average position slipping to 18 as the new pages ranked for harder searches.
-- **Every number has a source.** Each stat is labeled with where it came from. Reach isn't presented as conversions.
-- **Things I've built.** The CarLens calculator suite, the open-source [gsc-striking-distance](https://github.com/Bermmm/gsc-striking-distance) tool and a multi-agent data pipeline (in progress).
-- **A custom 404.** Visit any broken link, like [bberm.work/anything](https://bberm.work/anything), to get a "Listing not found" report.
+- **CarLens case study.** A live AI product I built and run: one listing URL in, one structured report out. Problem, implementation, technical decisions, challenges, measured results and lessons.
+- **Canadian vehicle data pipeline.** The open-source package ([canadian-car-calculator](https://github.com/Bermmm/canadian-car-calculator)) that turns 12,261 official NRCan fuel ratings into a lookup for seven calculators.
+- **Shopify order automation.** An implementation project in progress, with a clear line between what is designed and what runs.
+- **Smaller tools and experiments**, experience, and two resume versions (AI implementation, Shopify and e-commerce).
+
+Every number on the site names its source and date range. Nothing on it is simulated.
 
 ## How it's built
 
-- Plain HTML, CSS and a little JavaScript. No framework and no build step.
-- The chart is drawn in vanilla JS as inline SVG from weekly Search Console data.
-- Light and dark mode follow the visitor's system setting.
-- SEO basics: meta and Open Graph tags, `Person` schema (JSON-LD), `sitemap.xml` and `robots.txt`.
-- Hosted on Cloudflare Pages. Built with Claude Code.
+- Plain HTML and CSS with a little JavaScript. No framework, no build step.
+- Geist and Geist Mono from Google Fonts.
+- `_redirects` keeps old resume links working on Cloudflare Pages.
+- Hosted on Cloudflare Pages.
 
 ## Files
 
 ```
-index.html                  the whole site
-404.html                    custom not-found page
-assets/                     screenshots and ad creative (WebP)
-Brayden_Berman_Resume_Growth.pdf         growth marketing resume
-Brayden_Berman_Resume_AI_Automation.pdf  AI automation resume
-Brayden_Berman_Resume.pdf                old link, same as the growth resume
-og-cover.png                social share image
+index.html                                  the site
+404.html                                    not-found page
+assets/carlens-live.webp                    CarLens homepage screenshot
+assets/portrait.jpg                         portrait (add this file; the site shows initials until it exists)
+assets/video/carlens-demo.mp4               demo video (optional; hidden until it exists)
+Brayden_Berman_Resume_AI_Implementation.pdf
+Brayden_Berman_Resume_Shopify_Ecommerce.pdf
+og-cover.png                                social preview image
+_redirects                                  old resume URLs → current files
 favicon.ico, favicon-48.png, apple-touch-icon.png, icon-512.png
 sitemap.xml, robots.txt
 ```
 
 ## Run it locally
 
-No install needed. Open `index.html` in a browser, or serve the folder:
+Open `index.html` in a browser, or serve the folder:
 
 ```
 python3 -m http.server 8000
@@ -46,4 +48,4 @@ python3 -m http.server 8000
 
 ## Contact
 
-braydenb945@gmail.com · [LinkedIn](https://www.linkedin.com/in/brayden-berman-907437337)
+braydenb945@gmail.com · [LinkedIn](https://www.linkedin.com/in/brayden-berman-907437337) · [GitHub](https://github.com/Bermmm)
