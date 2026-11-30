@@ -1,693 +1,490 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0C1322">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Brayden Berman · Growth Marketer</title>
-<meta name="description" content="Brayden Berman, growth marketer and AI automation builder in Waterloo, ON. CarLens.ca case study with real Search Console data, plus the tools behind it.">
-<link rel="canonical" href="https://bberm.work/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://bberm.work/">
-<meta property="og:title" content="Brayden Berman · Growth & AI automation">
-<meta property="og:description" content="I build the product. Then I go get it users. CarLens.ca case study with real Search Console data.">
-<meta property="og:image" content="https://bberm.work/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Brayden Berman","jobTitle":"Growth Marketer & AI Automation","url":"https://bberm.work/","email":"mailto:braydenb945@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Waterloo","addressRegion":"ON","addressCountry":"CA"},"sameAs":["https://www.linkedin.com/in/brayden-berman-907437337","https://carlens.ca"],"knowsAbout":["SEO","Answer engine optimization","Meta Ads","Google Ads","Landing page optimization","Klaviyo"]}</script>
-
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>Brayden Berman</title>
+<meta name="description" content="Brayden Berman builds AI workflows and automations: LLM apps, API integrations, data pipelines and Shopify automation. Waterloo, ON.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
 <style>
-/* Layout: a used-car inspection report, applied to a candidate. Light = clean (Geist, warm white, one blue accent); dark = technical (near-black, white CTA, soft glow). */
-:root {
-  --bg: #FAFAF9;
-  --card: #FFFFFF;
-  --ink: #0A0A0A;
-  --muted: #57534E;
-  --line: #E7E5E4;
-  --blue: #2350E6;
-  --blue-soft: #E6ECFD;
-  --pass: #12795A;
-  --pass-soft: #DDF3EA;
-  --flag: #A85407;
-  --flag-soft: #FBEEDC;
-  --chart-bar: #BFCBF5;
-  --cta: #2350E6;
-  --cta-ink: #FFFFFF;
-  --report-shadow: 0 1px 2px rgba(0,0,0,.04), 0 16px 48px -24px rgba(0,0,0,.2);
-  --display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
-  --maxw: 1180px;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0A0A0A; --card: #111111; --ink: #FAFAFA; --muted: #A1A1AA; --line: #242424;
-  --blue: #6E8BFF; --blue-soft: #18203D; --pass: #4FCB9C; --pass-soft: #0F2A21;
-  --flag: #F2AE56; --flag-soft: #2E2210; --chart-bar: #26304F; --cta: #FAFAFA; --cta-ink: #0A0A0A;
-  --report-shadow: 0 0 0 1px rgba(110,139,255,.12), 0 30px 80px -30px rgba(110,139,255,.35); color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #0A0A0A; --card: #111111; --ink: #FAFAFA; --muted: #A1A1AA; --line: #242424;
-  --blue: #6E8BFF; --blue-soft: #18203D; --pass: #4FCB9C; --pass-soft: #0F2A21;
-  --flag: #F2AE56; --flag-soft: #2E2210; --chart-bar: #26304F; --cta: #FAFAFA; --cta-ink: #0A0A0A;
-  --report-shadow: 0 0 0 1px rgba(110,139,255,.12), 0 30px 80px -30px rgba(110,139,255,.35); color-scheme: dark; }
+/* VOICE  personal site for a builder, calm and technical
+   IDEA   an automation editor: the page behaves like an n8n canvas with a dotted grid, nodes and run logs
+   PICTURE a live Shopify order workflow in the hero that runs when you press Run
+   COLOUR near-black canvas, light ink, indigo for AI and running steps, mint for finished steps
+   TYPE   Geist 500 display + Geist, Geist Mono for node data and logs
+   LAYOUT laptop: title left, workflow canvas right; phone: title, canvas, log stacked */
+:root{color-scheme:dark;--bg:#0c0d10;--dot:#23252c;--panel:#14151a;--panel2:#18191f;--line:#272930;--ink:#f1f1ee;--muted:#a0a2aa;--dim:#6c6f78;--ai:#8b97ff;--ok:#5bd3a2;--warn:#e9b95c;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--ai);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.grid-bg{background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.3px);background-size:24px 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--muted)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid:hover{background:#fff}
+.mono{font-family:var(--mono)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.live{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.pill.wip{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.pill.oss{color:var(--ai);border-color:color-mix(in srgb,var(--ai) 40%,transparent)}
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-a { color: inherit; }
-img { max-width: 100%; display: block; }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-.mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
-p { margin: 0; }
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{font-weight:650;font-size:20px;letter-spacing:-.03em;text-decoration:none}
+.logo span{color:var(--ai)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center}
+nav ul a{text-decoration:none;color:var(--muted);font-size:15px}
+nav ul a:hover{color:var(--ink)}
+@media(max-width:760px){nav ul li:not(.keep){display:none}}
 
-/* Nav */
-.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-.logo { font-family: var(--display); font-weight: 650; font-size: 20px; letter-spacing: -0.03em; text-decoration: none; }
-.logo span { color: var(--blue); }
-.nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; align-items: center; }
-.nav ul a { text-decoration: none; font-size: 15px; color: var(--muted); }
-.nav ul a:hover { color: var(--ink); }
-.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--body); font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 8px; border: 1px solid var(--ink); background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
-.btn:hover { background: var(--ink); color: var(--bg); }
-.btn.solid { background: var(--cta); border-color: var(--cta); color: var(--cta-ink); }
-.btn.solid:hover { filter: brightness(1.1); background: var(--cta); color: var(--cta-ink); }
-.nav .btn { padding: 8px 14px; font-size: 14px; }
-@media (max-width: 720px) { .nav ul li:not(.keep) { display: none; } }
+.hero{padding-block:clamp(36px,5vw,72px) clamp(40px,5vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+.kicker{color:var(--ai);font-size:15px;font-weight:500}
+.hero h1{font-size:clamp(40px,5vw,60px);line-height:1.04;margin-top:14px}
+.lede{color:var(--muted);font-size:18px;margin-top:20px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.email{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;color:var(--muted);font-size:15px}
+.email code{font:14px var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:5px 10px;border-radius:7px;user-select:all}
+.copy{font:600 14px var(--sans);color:var(--ai);background:none;border:0;cursor:pointer;min-height:44px;padding:0 6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:34px}
+.facts div{background:var(--panel);padding:14px 16px}
+.facts b{display:block;font-size:24px;font-weight:600;letter-spacing:-.04em}
+.facts span{font-size:13.5px;color:var(--muted)}
 
-/* Hero */
-.hero { padding-block: 64px 72px; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-@media (max-width: 960px) { .hero .wrap { grid-template-columns: 1fr; gap: 40px; } .hero { padding-block: 40px 56px; } }
-.eyebrow { color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; }
-.eyebrow b { color: var(--ink); font-weight: 600; }
-.hero h1 { font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.045em; margin-top: 22px; }
-.hero h1 em { font-style: normal; color: var(--blue); }
-.lede { font-size: 18px; color: var(--muted); max-width: 34em; margin-top: 26px; }
-.lede strong { color: var(--ink); font-weight: 600; }
-.ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-.email-line { margin-top: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 15px; }
-.email-line code { font-family: var(--mono); font-size: 14px; color: var(--ink); background: var(--card); border: 1px solid var(--line); padding: 4px 9px; border-radius: 6px; user-select: all; }
-.copy { font: 600 13px var(--body); color: var(--blue); background: none; border: 0; cursor: pointer; padding: 4px; }
+.canvas{background:color-mix(in srgb,var(--panel) 55%,transparent);border:1px solid var(--line);border-radius:16px;padding:16px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.run{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:9px;border:0;background:var(--ai);color:#0c0d10;font:700 14px var(--sans);cursor:pointer}
+.run:disabled{opacity:.6;cursor:default}
+.chip{font:12.5px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--bg)}
+.flow{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px;grid-template-areas:"a b" "d c" "e f"}
+.flow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+@media(max-width:560px){.flow{grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e" "f";gap:22px}}
+.node{position:relative;z-index:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;transition:border-color .3s,box-shadow .3s,opacity .3s}
+.node .h{display:flex;align-items:center;gap:10px}
+.ic{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:700 12px var(--mono)}
+.node b{display:block;font-size:14.5px;font-weight:600;line-height:1.25}
+.node small{display:block;font-size:12.5px;color:var(--muted)}
+.st{margin-left:auto;font:12px var(--mono);color:var(--dim);white-space:nowrap}
+.io{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font:12.5px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.node[data-s=done] .st{color:var(--ok)}
+.node[data-s=running]{border-color:var(--ai);box-shadow:0 0 0 4px color-mix(in srgb,var(--ai) 16%,transparent)}
+.node[data-s=running] .st{color:var(--ai)}
+.node[data-s=wait]{opacity:.5}
+.log{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:12.5px/1.85 var(--mono);color:#c2c4cb;min-height:206px}
+.log .hd{display:flex;justify-content:space-between;color:var(--dim);margin-bottom:4px}
+.log .t{color:var(--dim);margin-right:12px}
+.log .k{margin-right:10px}
+.log div{overflow-wrap:anywhere}
+.k.ok{color:var(--ok)}.k.ai{color:var(--ai)}.k.warn{color:var(--warn)}
+.sample{margin-top:10px;font-size:13.5px;color:var(--muted)}
 
-/* Report card */
-.report { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--report-shadow); position: relative; overflow: hidden; }
-.report-top { display: flex; gap: 8px; padding: 14px; border-bottom: 1px solid var(--line); }
-.report-top .field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-family: var(--mono); font-size: 14px; background: var(--bg); overflow: hidden; white-space: nowrap; }
-.report-top .field svg { flex: none; color: var(--muted); }
-.report-top button { flex: none; font: 600 14px var(--body); border: 0; border-radius: 8px; padding: 9px 14px; background: var(--cta); color: var(--cta-ink); cursor: pointer; }
-.report-head { padding: 18px 20px 6px; display: flex; justify-content: space-between; gap: 12px; color: var(--muted); flex-wrap: wrap; }
-.report-subject { padding: 0 20px 16px; border-bottom: 1px dashed var(--line); }
-.report-subject h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; }
-.report-subject p { color: var(--muted); font-size: 15px; margin-top: 2px; }
-.rows { margin: 0; padding: 6px 20px 18px; }
-.row { display: grid; grid-template-columns: 8.2em minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.row:last-child { border-bottom: 0; }
-@media (max-width: 480px) { .row { grid-template-columns: 1fr; gap: 4px; } .report-top .field span { overflow: hidden; text-overflow: ellipsis; } }
-.row dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
-.row dd { margin: 0; min-width: 0; }
-.pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
-.pill.pass { background: var(--pass-soft); color: var(--pass); }
-.pill.flag { background: var(--flag-soft); color: var(--flag); }
-.pill.info { background: var(--bg); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
-.verdict { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 600; }
-.flags { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-.flags li { position: relative; padding-left: 15px; }
-.flags li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 2px; background: var(--flag); }
-.flags.good li::before { background: var(--pass); }
-.flags span { color: var(--muted); }
-.scanline { position: absolute; left: 0; right: 0; top: 0; height: 90px; pointer-events: none; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--blue) 14%, transparent) 70%, color-mix(in srgb, var(--blue) 55%, transparent) 100%); transform: translateY(-100px); opacity: 0; }
-.report.scanning .scanline { animation: scan 1.3s cubic-bezier(.5,0,.4,1) 1; }
-@keyframes scan { 0% { opacity: 1; transform: translateY(-100px); } 92% { opacity: 1; } 100% { opacity: 0; transform: translateY(760px); } }
-.report.scanning .row { animation: tick 1.3s steps(1) 1; }
-@keyframes tick { 0% { opacity: .35; } 50% { opacity: 1; } }
+section{border-top:1px solid var(--line);padding-block:clamp(48px,6vw,88px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:36px}
+@media(max-width:860px){.head{grid-template-columns:1fr}}
+.head h2{font-size:clamp(30px,3.8vw,44px);line-height:1.06}
+.head p{color:var(--muted);max-width:36em}
 
-/* Sections */
-section { padding-block: 88px; border-top: 1px solid var(--line); }
-@media (max-width: 720px) { section { padding-block: 60px; } }
-.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; margin-bottom: 48px; }
-@media (max-width: 860px) { .sec-head { grid-template-columns: 1fr; } }
-.sec-head h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 500; line-height: 1.06; letter-spacing: -0.04em; margin-top: 14px; }
-.sec-head p { color: var(--muted); max-width: 34em; }
-.eyebrow-s { color: var(--muted); }
+.caps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media(max-width:980px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.caps{grid-template-columns:1fr}}
+.cap{background:var(--panel);padding:20px 18px;display:grid;gap:8px;align-content:start}
+.cap .ic{width:34px;height:34px}
+.cap h3{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.cap p{font-size:14.5px;color:var(--muted)}
 
-/* Case file */
-.browser { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.browser .bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
-.dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-.browser .url { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
-.browser img { width: 100%; height: auto; aspect-ratio: 1660 / 856; object-fit: cover; }
-.case-intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-@media (max-width: 960px) { .case-intro { grid-template-columns: 1fr; } }
-.facts { display: grid; gap: 0; border-top: 1px solid var(--ink); }
-.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.facts dt { color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
-.facts dd { margin: 0; font-weight: 600; text-align: right; }
-.case-copy { margin-top: 22px; color: var(--muted); display: grid; gap: 14px; }
-.case-copy strong { color: var(--ink); font-weight: 600; }
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.ba{grid-template-columns:1fr}}
+.side{border-radius:14px;padding:22px;border:1px solid var(--line);background:var(--panel)}
+.side.after{background:#f1f1ee;color:#111;border-color:#f1f1ee}
+.side .lab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.side.after .lab{color:#555}
+.side .big{font-size:clamp(34px,4vw,46px);font-weight:600;letter-spacing:-.05em;margin-top:6px;line-height:1.1}
+.side .big small{font-size:16px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.side.after .big small{color:#555}
+.side ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
+.side li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;align-items:baseline}
+.side li span{font:12px var(--mono);color:var(--dim)}
+.side.after li span{color:#777}
+.side.after li span.you{color:#4b3fd1;font-weight:600}
+.note{margin-top:14px;font-size:14px;color:var(--muted)}
 
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 56px; }
-@media (max-width: 960px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .stats { grid-template-columns: 1fr; } }
-.stat { background: var(--card); padding: 22px 20px 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.stat .k { color: var(--muted); }
-.stat .v { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 3.6vw, 44px); letter-spacing: -0.045em; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.stat .v small { font-size: .5em; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
-.stat .d { font-size: 14.5px; color: var(--muted); }
-.stat .src { margin-top: auto; padding-top: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); opacity: .85; }
+.builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.builds{grid-template-columns:1fr}}
+.build{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:12px;align-content:start}
+.build .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.build h3{font-size:21px;font-weight:600;letter-spacing:-.025em}
+.build > p{color:var(--muted);font-size:15.5px}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:12.5px var(--mono);color:var(--ink)}
+.route span{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:4px 8px}
+.route i{font-style:normal;color:var(--dim)}
+.route span.ai{border-color:color-mix(in srgb,var(--ai) 50%,transparent);color:var(--ai)}
+.route span.you{border-color:color-mix(in srgb,var(--warn) 50%,transparent);color:var(--warn)}
+.specs{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
+.specs b{color:var(--ink);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px}
+.links a{color:var(--ai);font-weight:600;text-decoration:none}
+.links a:hover{text-decoration:underline}
 
-.chart-card { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px 22px 18px; }
-.chart-card header { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; align-items: baseline; margin-bottom: 8px; }
-.chart-card h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
-.chart-card .note { color: var(--muted); font-size: 14px; }
-.chart-wrap { overflow-x: auto; }
-.chart-wrap svg { display: block; width: 100%; min-width: 560px; height: auto; }
-.chart-wrap text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
-.chart-wrap .lbl { font-family: var(--body); font-size: 12.5px; fill: var(--ink); font-weight: 600; }
-.legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; color: var(--muted); }
-.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+.shop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.shop{grid-template-columns:1fr}}
+.stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.stores{grid-template-columns:1fr}}
+.store{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:4px;align-content:start}
+.store b{font-size:16px;font-weight:600}
+.store span{font-size:14px;color:var(--muted)}
+.store.job{grid-column:1/-1;border-color:color-mix(in srgb,var(--ok) 35%,var(--line))}
+.did{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.did h3{font-size:17px;font-weight:600;margin-bottom:10px}
+.did ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px}
+.did li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+.did li::before{content:"✓";color:var(--ok);font-weight:700}
+.did p{margin-top:14px;font-size:14px;color:var(--muted)}
 
-.moves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
-@media (max-width: 760px) { .moves { grid-template-columns: 1fr; } }
-.move { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 10px; align-content: start; }
-.move h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
-.move p { color: var(--muted); font-size: 15.5px; }
-.move .tag { color: var(--muted); }
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+@media(max-width:860px){.how{grid-template-columns:1fr 1fr;gap:20px}}
+@media(max-width:520px){.how{grid-template-columns:1fr}}
+.step{padding:0 20px 0 0;display:grid;gap:8px;align-content:start}
+.step .dotrow{display:flex;align-items:center;gap:0}
+.step .dotrow i{width:14px;height:14px;border-radius:50%;background:var(--ai);box-shadow:0 0 0 5px color-mix(in srgb,var(--ai) 18%,transparent);flex:none}
+.step .dotrow em{flex:1;height:2px;background:var(--line);margin-left:10px}
+.step:last-child .dotrow em{visibility:hidden}
+@media(max-width:860px){.step .dotrow em{display:none}}
+.step h3{font-size:17px;font-weight:600;margin-top:8px}
+.step p{font-size:14.5px;color:var(--muted)}
 
-.update { margin-top: 56px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 26px 24px; display: grid; gap: 20px; }
-.update-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px 24px; flex-wrap: wrap; }
-.update h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; margin-top: 10px; max-width: 26em; }
-.update-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-@media (max-width: 860px) { .update-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.update-stats div { background: var(--card); padding: 16px; display: grid; gap: 4px; min-width: 0; }
-.update-stats b { font-size: 30px; font-weight: 600; letter-spacing: -0.045em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.update-stats span { font-size: 14px; color: var(--muted); }
-.update p { color: var(--muted); font-size: 15px; max-width: 46em; }
-.update p a { color: var(--blue); }
-.update p b { color: var(--ink); font-weight: 600; }
-.mini-chart { display: grid; gap: 6px; }
-.mini-chart svg { min-width: 520px; }
-.known { margin-top: 16px; border: 1px solid var(--flag); border-radius: 12px; background: var(--flag-soft); padding: 26px 24px; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 20px 40px; }
-@media (max-width: 760px) { .known { grid-template-columns: 1fr; } }
-.known h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; margin-top: 8px; }
-.known .pill { background: var(--card); }
-.known ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-.known li { padding-left: 18px; position: relative; font-size: 15.5px; }
-.known li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 2px; background: var(--flag); }
-.known li b { font-weight: 650; }
+.timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.timeline li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(max-width:520px){.timeline li{grid-template-columns:1fr;gap:2px}}
+.timeline .w{font:13px var(--mono);color:var(--muted);padding-top:3px;white-space:nowrap}
+.timeline b{font-weight:600}
+.timeline span{display:block;color:var(--muted);font-size:14.5px}
+.bg2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
+@media(max-width:860px){.bg2{grid-template-columns:1fr;gap:32px}}
+.tools h3{font-size:15px;font-weight:600;color:var(--muted);margin-bottom:10px}
+.tools + .tools{margin-top:22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:14px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
 
-/* Creative */
-.creative { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); gap: 16px; margin-top: 56px; }
-@media (max-width: 860px) { .creative { grid-template-columns: 1fr; } }
-.proof { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 14px; align-content: start; }
-.proof img { border-radius: 8px; border: 1px solid var(--line); width: 100%; height: auto; aspect-ratio: 709 / 1100; object-fit: cover; object-position: top; }
-.proof p { font-size: 14.5px; color: var(--muted); }
-.proof p b { color: var(--ink); }
-.concepts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-content: start; }
-.concepts figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
-.concepts img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); aspect-ratio: 4 / 5; object-fit: cover; }
-.concepts .wide { grid-column: 1 / -1; }
-.concepts .wide img { aspect-ratio: 16 / 9; }
-.concepts figcaption { font-size: 13px; color: var(--muted); }
-@media (max-width: 560px) { .concepts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-.stat .d a, .ai-src a { color: var(--blue); }
-.chart-foot { margin-top: 12px; font-size: 13.5px; color: var(--muted); max-width: 62em; }
-.ai-src { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px 40px; align-items: start; }
-@media (max-width: 860px) { .ai-src { grid-template-columns: 1fr; } }
-.ai-src h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 8px; }
-.ai-src p { color: var(--muted); font-size: 15px; }
-.ai-src p + p { margin-top: 8px; }
-.ai-src .small { font-size: 13.5px; }
-.ai-bars { display: grid; gap: 8px; }
-.ai-row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 2.5em; gap: 12px; align-items: center; font-size: 14px; }
-.ai-row i { display: block; height: 12px; border-radius: 3px; background: var(--blue); width: var(--w); min-width: 3px; }
-.ai-row b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-.ai-bars .src { margin-top: 4px; font-size: 10.5px; color: var(--muted); }
-
-.phase { margin-top: 72px; display: grid; gap: 10px; }
-.phase h3 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.15; max-width: 24em; }
-.phase + .stats { margin-top: 24px; }
-#carlens .update { margin-top: 40px; }
-.news { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; padding: 6px 14px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 14px; text-decoration: none; color: var(--ink); max-width: 100%; }
-.news:hover { border-color: var(--muted); }
-
-.growth { margin-top: 48px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px 24px 22px; display: grid; gap: 20px; }
-.growth-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px 24px; flex-wrap: wrap; }
-.growth-head h3 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.15; margin-top: 12px; max-width: 22em; }
-.src-line { color: var(--muted); padding-top: 6px; }
-.growth-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-@media (max-width: 860px) { .growth-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.growth-stats div { background: var(--card); padding: 16px; display: grid; gap: 4px; align-content: start; min-width: 0; }
-.growth-stats b { font-size: clamp(28px, 3vw, 36px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.growth-stats b small { font-size: .55em; color: var(--muted); }
-.growth-stats span { font-size: 14px; color: var(--muted); }
-.growth-stats a, .growth-note a { color: var(--blue); }
-.growth .chart-wrap svg { min-width: 600px; }
-.growth .legend { margin-top: -8px; }
-.growth-note { font-size: 15px; color: var(--muted); max-width: 52em; }
-.growth-note b { color: var(--ink); font-weight: 600; }
-.growth .chart-foot { margin-top: -8px; }
-
-/* Builds */
-.builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 860px) { .builds { grid-template-columns: 1fr; } }
-.build { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 12px; align-content: start; }
-.build .top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
-.build h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
-.build > p { color: var(--muted); font-size: 15.5px; }
-.specs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 14.5px; }
-.specs li { position: relative; padding-left: 15px; }
-.specs li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 2px; background: var(--muted); }
-.specs b { font-weight: 600; }
-.build-links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14.5px; color: var(--muted); }
-.build-links a { color: var(--blue); font-weight: 600; text-decoration: none; }
-.build-links a:hover { text-decoration: underline; }
-
-/* Work */
-.work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 960px) { .work { grid-template-columns: 1fr; } }
-.job { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 12px; align-content: start; }
-.job .top { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
-.job h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
-.job .role { color: var(--muted); font-size: 15px; margin-top: -6px; }
-.job ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; font-size: 15px; }
-.job li::marker { color: var(--muted); }
-
-/* Timeline + tools */
-.split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; }
-@media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 40px; } }
-.timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-.timeline li { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.timeline .when { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
-.timeline b { display: block; font-weight: 650; }
-.timeline span { color: var(--muted); font-size: 15px; }
-.split h3 { font-size: 15px; margin-bottom: 14px; }
-.toolset { display: grid; gap: 22px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips span { font-size: 14px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
-.how { color: var(--muted); font-size: 15.5px; display: grid; gap: 12px; }
-.how strong { color: var(--ink); font-weight: 600; }
-
-/* Contact */
-.contact { padding-block: 96px; }
-.contact h2 { font-size: clamp(40px, 6.5vw, 84px); font-weight: 500; line-height: 1; letter-spacing: -0.05em; }
-.contact h2 em { font-style: normal; color: var(--blue); }
-.contact p { color: var(--muted); font-size: 19px; max-width: 32em; margin-top: 24px; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-footer { border-top: 1px solid var(--line); }
-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 24px; color: var(--muted); }
+.contact h2{font-size:clamp(38px,6vw,76px);line-height:1;letter-spacing:-.045em;max-width:14em}
+.contact p{color:var(--muted);font-size:18px;max-width:34em;margin-top:18px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:22px;color:var(--dim);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="#top">BERM<span>.</span></a>
-    <ul>
-      <li><a href="#carlens">CarLens</a></li>
-      <li><a href="#builds">Builds</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li class="keep"><a class="btn" href="#resumes">Resumes</a></li>
-    </ul>
-  </div>
-</nav>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top">BERM<span>.</span></a>
+  <ul>
+    <li><a href="#builds">Builds</a></li>
+    <li><a href="#shopify">Shopify</a></li>
+    <li><a href="#how">How I work</a></li>
+    <li class="keep"><a class="btn" href="Brayden_Berman_Resume_AI_Implementation.pdf" target="_blank" rel="noopener">Resume</a></li>
+  </ul>
+</div></nav>
 
 <main id="top">
-<header class="hero">
+<header class="hero grid-bg">
   <div class="wrap">
     <div>
-      <a class="news" href="#update"><span class="pill pass">New</span>CarLens daily search impressions up 2.3× since the calculator launch <span aria-hidden="true">→</span></a>
-      <div class="eyebrow mono"><b>Growth marketer</b><span>AI automation</span><span>SEO / AEO</span><span>Waterloo, ON</span></div>
-      <h1>I build the product. Then I go <em>get it users.</em></h1>
-      <p class="lede">I'm Brayden. I launched <strong>CarLens.ca</strong> on my own, ran every part of its funnel, and built the tools behind it with Claude Code: programmatic pages, a calculator suite and an open-source SEO tool. I'm looking for a growth or AI automation role where I own the campaigns and the systems behind them.</p>
+      <p class="kicker">AI implementation &amp; automation · Shopify since high school</p>
+      <h1>I turn manual work into AI workflows that run on their own.</h1>
+      <p class="lede">I'm Brayden, a builder in Waterloo, ON. I connect LLMs, APIs and the tools a team already uses, keep a person in charge of anything that matters, and hand it off with docs. Press run to watch one work.</p>
       <div class="ctas">
-        <a class="btn solid" href="#carlens">See the numbers</a>
-        <a class="btn" href="Brayden_Berman_Resume_Growth.pdf" target="_blank" rel="noopener">Growth resume</a>
-        <a class="btn" href="Brayden_Berman_Resume_AI_Automation.pdf" target="_blank" rel="noopener">AI automation resume</a>
+        <a class="btn solid" href="#builds">See the builds</a>
+        <a class="btn" href="Brayden_Berman_Resume_AI_Implementation.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="btn" href="https://github.com/Bermmm" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <div class="email-line"><span>Email</span><code id="email-hero">braydenb945@gmail.com</code><button class="copy" type="button" data-copy="email-hero">Copy</button></div>
+      <div class="email"><span>Email</span><code id="em1">braydenb945@gmail.com</code><button class="copy" type="button" data-copy="em1">Copy</button></div>
+      <div class="facts">
+        <div><b>1</b><span>live AI product</span></div>
+        <div><b>5</b><span>public repos on GitHub</span></div>
+        <div><b>322</b><span>automated tests in one repo</span></div>
+      </div>
     </div>
 
-    <div class="report" id="report" aria-label="Candidate report">
-      <div class="scanline" aria-hidden="true"></div>
-      <div class="report-top">
-        <div class="field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>bberm.work/brayden-berman</span></div>
-        <button type="button" id="rescan">Check candidate</button>
+    <div class="canvas" aria-label="Sample Shopify order workflow">
+      <div class="bar">
+        <button class="run" id="run" type="button">▶ Run sample</button>
+        <span class="chip">shopify-order-flow</span>
+        <span class="chip">6 nodes · n8n</span>
       </div>
-      <div class="report-head mono"><span>Candidate report</span><span>No. BB-2026-11</span></div>
-      <div class="report-subject">
-        <h2>Brayden Berman</h2>
-        <p>Growth &amp; AI automation · Waterloo, ON · Open to work</p>
+      <div class="flow" id="flow">
+        <svg id="wires" aria-hidden="true"></svg>
       </div>
-      <dl class="rows">
-        <div class="row"><dt>Verdict</dt><dd class="verdict"><span class="pill pass">Pass</span> Worth a 20-minute call</dd></div>
-        <div class="row"><dt>In market since</dt><dd>2023 · in-house, agency, founder</dd></div>
-        <div class="row"><dt>Strong points</dt><dd><ul class="flags good"><li>Builds his own tools and landing pages</li><li>Reads Search Console and GA4, not just ad dashboards</li><li>Every number on this page has a source</li></ul></dd></div>
-        <div class="row"><dt>Red flags</dt><dd><ul class="flags"><li>Early career <span>· learns fast, shows his work</span></li><li>Writes code with AI <span>· and says so</span></li></ul></dd></div>
-        <div class="row"><dt>Question to ask</dt><dd>"CarLens gets thousands of impressions. Why so few clicks?" <a href="#known">His answer ↓</a></dd></div>
-      </dl>
+      <div class="log" id="log" aria-live="polite"></div>
+      <p class="sample">Sample run with a made-up order. I'm building this workflow in n8n now.</p>
     </div>
   </div>
 </header>
 
-<section id="carlens">
+<section id="what">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="mono eyebrow-s">Case file · carlens.ca · Feb 2025 to now</div>
-        <h2>CarLens: one person, the whole funnel.</h2>
-      </div>
-      <p>CarLens is a free AI tool for Canadian used-car buyers. Paste a Kijiji, AutoTrader or Marketplace listing and it flags what the seller left out, checks recalls and estimates what the car will really cost. I built it and did all of its marketing.</p>
+    <div class="head">
+      <h2>What I build</h2>
+      <p>Five kinds of work, all of them about removing a manual step without losing control of the result.</p>
     </div>
-
-    <div class="case-intro">
-      <div class="browser">
-        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="url">carlens.ca</span></div>
-        <img src="assets/carlens-live.webp" width="1660" height="856" alt="CarLens homepage: 'Check a used car listing before you message the seller' with a paste-a-listing input and a sample report." loading="eager">
-      </div>
-      <div>
-        <dl class="facts">
-          <div><dt>Role</dt><dd>Founder, product &amp; growth</dd></div>
-          <div><dt>Channels</dt><dd>SEO · AEO · Meta · Email</dd></div>
-          <div><dt>Built with</dt><dd>Claude Code · Cloudflare · Klaviyo</dd></div>
-          <div><dt>Live</dt><dd><a href="https://carlens.ca" target="_blank" rel="noopener">carlens.ca</a> · <a href="https://carlens.ca/tools" target="_blank" rel="noopener">/tools</a></dd></div>
-        </dl>
-        <div class="case-copy">
-          <p>The product was the easy part. The hard part was getting people to find it, trust it and actually paste a listing.</p>
-          <p>So I treated it like a growth job: <strong>search for discovery, paid social for reach, the landing page for conversion, email for activation.</strong> Here's what moved and what didn't.</p>
-        </div>
-      </div>
+    <div class="caps">
+      <div class="cap"><span class="ic" style="background:#22264a;color:#9aa6ff">AI</span><h3>LLM apps</h3><p>Tools that send real data to a model and get structured, checkable output back.</p></div>
+      <div class="cap"><span class="ic" style="background:#2a2a1c;color:#e8c55a">{ }</span><h3>API integrations</h3><p>Connecting services through their APIs so data moves without copy and paste.</p></div>
+      <div class="cap"><span class="ic" style="background:#22303b;color:#6cc4ff">⇄</span><h3>Data pipelines</h3><p>Scripts that pull, clean and reshape data on a schedule, with tests.</p></div>
+      <div class="cap"><span class="ic" style="background:#3a2a1a;color:#e9b95c">✓</span><h3>Agents with approval</h3><p>Agents that do the legwork and stop for a person before anything goes out.</p></div>
+      <div class="cap"><span class="ic" style="background:#1f3029;color:#5bd3a2">S</span><h3>Shopify automation</h3><p>Orders, inventory, tags and customer emails, handled by workflows.</p></div>
     </div>
+  </div>
+</section>
 
-    <div class="growth" id="update">
-      <div class="growth-head">
-        <div>
-          <span class="pill pass">Latest · Nov 2026</span>
-          <h3>A slow climb, then a jump: daily search impressions up 2.3× after I shipped the calculators.</h3>
-        </div>
-        <span class="mono src-line">Search Console · Aug 2 – Nov 16, 2026</span>
-      </div>
-
-      <div class="growth-stats">
-        <div><b>2.3×</b><span>daily search impressions: 179 a day, up from 78</span></div>
-        <div><b>3.2×</b><span>daily clicks: 16 in two weeks, vs 10 in the four weeks before</span></div>
-        <div><b>5.1×</b><span>daily AI Overview / AI Mode impressions: 24 a day, up from 4.7</span></div>
-        <div><b>26 <small>→</small> 12</b><span>average position, August to October. It slipped to 18 in November <a href="#growth-note">(why)</a></span></div>
-      </div>
-
-      <div class="chart-wrap" id="chart" role="img" aria-label="Weekly Google search impressions for carlens.ca, Aug 2 to Nov 14, 2026. Between about 260 and 630 a week from August to October while average position improved from 26 to 12, then 865 in the week of Nov 1 and 1,410 in the week of Nov 8, after the calculators launched on Nov 4."></div>
-      <div class="legend"><span><i style="background:var(--chart-bar)"></i>Search impressions per week</span><span><i style="background:var(--blue)"></i>Weeks after the calculator launch</span></div>
-
-      <p class="growth-note" id="growth-note"><b>What drove it, and the catch.</b> New pages brought in 1,589 impressions in two weeks: the 7 calculators (895) and a lease-vs-finance guide (694). The catch is that they rank for broad, competitive searches like "lease vs finance" and "car loan calculator Ontario," where CarLens still sits on page two or lower. That pulled the average position from 12 back to 18, and clicks are still small. Next step: push those pages up with the same striking-distance work. <a href="https://carlens.ca/tools" target="_blank" rel="noopener">Try the calculators</a>.</p>
-      <p class="chart-foot">Weeks run Sunday to Saturday; the chart ends at the last full week (Nov 14). The multipliers compare Nov 3–16 with Oct 6 – Nov 2. Data is merged from three Search Console exports, which match exactly on the days they share.</p>
+<section id="before-after">
+  <div class="wrap">
+    <div class="head">
+      <h2>One order, before and after</h2>
+      <p>What the hero workflow replaces. I did these steps by hand on my own stores for years.</p>
     </div>
-
-    <div class="ai-src" id="ai-sources">
-      <div>
-        <h3>Where the AI impressions come from</h3>
-        <p>Search Console's Generative AI features report counts each time a carlens.ca link appears in an AI Overview or AI Mode answer. It reports impressions only, with no clicks or position. In the last three months that happened 723 times, and the calculators became the second-biggest source within two weeks of launching.</p>
-        <p class="small">Page totals add up to 735, slightly more than 723, because one AI answer can link more than one CarLens page.</p>
+    <div class="ba">
+      <div class="side">
+        <div class="lab"><span>Before · by hand</span><span>per order</span></div>
+        <div class="big">5 steps <small>all manual</small></div>
+        <ol>
+          <li><span>step 1</span>Open the order and look for fraud signs</li>
+          <li><span>step 2</span>Tag it in the Shopify admin</li>
+          <li><span>step 3</span>Check stock and decide whether to reorder</li>
+          <li><span>step 4</span>Write the shipping email</li>
+          <li><span>step 5</span>Message the team if something's low</li>
+        </ol>
       </div>
-      <div class="ai-bars" role="img" aria-label="AI impressions by page type, Aug 17 to Nov 16: vehicle pages 326, calculators 173, blog guides 84, homepage 79, /cars index 29, other 26, FAQ 18.">
-        <div class="ai-row"><span>/cars vehicle pages</span><i style="--w:100%"></i><b>326</b></div>
-        <div class="ai-row"><span>Calculators</span><i style="--w:53.1%"></i><b>173</b></div>
-        <div class="ai-row"><span>Blog guides</span><i style="--w:25.8%"></i><b>84</b></div>
-        <div class="ai-row"><span>Homepage</span><i style="--w:24.2%"></i><b>79</b></div>
-        <div class="ai-row"><span>/cars index</span><i style="--w:8.9%"></i><b>29</b></div>
-        <div class="ai-row"><span>Other</span><i style="--w:8%"></i><b>26</b></div>
-        <div class="ai-row"><span>FAQ</span><i style="--w:5.5%"></i><b>18</b></div>
-        <span class="src mono">Search Console · AI features · Aug 17 – Nov 16 · page-level</span>
+      <div class="side after">
+        <div class="lab"><span>After · shopify-order-flow</span><span>n8n + Claude</span></div>
+        <div class="big">1 step <small>approve the email</small></div>
+        <ol>
+          <li><span>auto</span>Webhook fires when the order comes in</li>
+          <li><span>auto</span>Claude rates risk and explains why</li>
+          <li><span>auto</span>Order tagged through the Admin API</li>
+          <li><span>auto</span>Stock checked, low items flagged to Slack</li>
+          <li><span class="you">you</span>Approve the drafted email</li>
+        </ol>
       </div>
     </div>
-
-    <div class="moves">
-      <article class="move">
-        <span class="tag mono">SEO</span>
-        <h3>250+ programmatic vehicle pages</h3>
-        <p>Make, model and year pages ("2018 Honda Civic", "2016 Toyota Corolla") built to catch long-tail Canadian searches. They now bring in about 88% of the site's search impressions.</p>
-      </article>
-      <article class="move">
-        <span class="tag mono">AEO</span>
-        <h3>Answer-first content for AI search</h3>
-        <p>Pages and guides written so AI Overviews and assistants can quote them, like how to negotiate a used-car price in Canada. That page alone earned 261 impressions at an average position of about 10.</p>
-      </article>
-      <article class="move">
-        <span class="tag mono">Paid social</span>
-        <h3>Meta and Instagram ads</h3>
-        <p>Wrote the copy, made the creative and moved budget between audiences based on results, on about $1.5K of total spend.</p>
-      </article>
-      <article class="move">
-        <span class="tag mono">Conversion</span>
-        <h3>Killed the sign-up wall</h3>
-        <p>Signups weren't turning into scans, and the account gate before the first scan was the biggest drop-off. I removed it, rebuilt the landing page around one paste-a-listing action and set up Klaviyo flows to bring new users back.</p>
-      </article>
-    </div>
-
-    <div class="known" id="known">
-      <div>
-        <span class="pill flag">Known issues</span>
-        <h3>What hasn't worked yet</h3>
-      </div>
-      <ul>
-        <li><b>Impressions, not clicks.</b> 53 clicks from 8,286 impressions in the last 3 months. Most pages rank around position 10 to 20, the bottom of page one and page two, where almost nobody clicks. The next step is pushing the best pages into the top 5.</li>
-        <li><b>The brand name is taken.</b> A pro soccer player is also named Carlens, so branded search is crowded. I stopped fighting for the name and went after long-tail queries instead.</li>
-        <li><b>Signups aren't habits.</b> People sign up and don't come back for a second scan. Buying a used car is a once-every-few-years job, which is why I'm now looking at dealer-side uses for the same engine.</li>
-      </ul>
-    </div>
-
-    <div class="creative">
-      <div class="proof">
-        <span class="pill pass">Real post</span>
-        <img src="assets/carlens-instagram-160k.webp" width="709" height="1536" alt="Screenshot of the CarLens Instagram post showing 160K views." loading="lazy">
-        <p><b>160K organic views</b> on a product video built around one buyer problem: the listing doesn't prove what the seller claims. Lots of views, modest engagement. Next test is a sharper first-second hook.</p>
-      </div>
-      <div class="concepts">
-        <figure><img src="assets/ad-01-amg-editorial.webp" width="1200" height="1500" alt="Concept ad: 'The listing is only half the story.' over a white Mercedes-AMG GT." loading="lazy"><figcaption>Editorial · 4:5</figcaption></figure>
-        <figure><img src="assets/ad-02-porsche-social.webp" width="1200" height="1500" alt="Concept ad: 'Don't buy the caption.' over a green Porsche 911 GT3." loading="lazy"><figcaption>Social feed · 4:5</figcaption></figure>
-        <figure><img src="assets/ugc-concept.webp" width="941" height="1672" alt="UGC-style concept: a hand holding a phone with a CarLens report, headline 'I scan the listing before I even message the seller'." loading="lazy"><figcaption>UGC style · 9:16</figcaption></figure>
-        <figure class="wide"><img src="assets/ad-03-x-landscape.webp" width="1600" height="900" alt="Concept ad: 'Beautiful cars. Better questions.' over a red Ferrari and white G-Wagon." loading="lazy"><figcaption>Landscape · 16:9 · All four are concept creative made with my own car photography, not live ads.</figcaption></figure>
-      </div>
-    </div>
+    <p class="note">In progress. I'll replace the step counts with measured time and cost per order once it runs on real test orders.</p>
   </div>
 </section>
 
 <section id="builds">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="mono eyebrow-s">Automation and tools</div>
-        <h2>Things I've built.</h2>
-      </div>
-      <p>Half the job is marketing. The other half is building the tools that make it work. I build with Claude Code and can walk you through how each of these works and where it breaks.</p>
+    <div class="head">
+      <h2>Builds</h2>
+      <p>Live products, open-source tools and two agents in progress. Each one says what it is today.</p>
     </div>
-    <div class="builds">
-      <article class="build">
-        <div class="top"><span class="mono" style="color:var(--muted)">Nov 2026</span><span class="pill pass">Live</span></div>
-        <h3>CarLens calculator suite</h3>
-        <p>Seven calculators for Canadian car buyers: lease, loan, lease vs finance, affordability, fuel cost, lease buyout and cost of ownership. Inputs save to the URL so results can be shared.</p>
-        <ul class="specs">
-          <li><b>12K+</b> official NRCan fuel ratings (11,031 gas and diesel, 1,230 EV), rebuilt by a script</li>
-          <li><b>322</b> automated tests, results checked to the cent</li>
-          <li><b>895</b> search and <b>173</b> AI-search impressions in its first two weeks</li>
+    <div class="builds" id="buildlist"></div>
+  </div>
+</section>
+
+<section id="shopify">
+  <div class="wrap">
+    <div class="head">
+      <h2>Shopify since high school</h2>
+      <p>I've launched and run my own stores, mostly dropshipped, and managed the Shopify store for an e-bike retailer. That's where most of the automation ideas come from.</p>
+    </div>
+    <div class="shop">
+      <div class="stores">
+        <div class="store job"><b>EZrides.ca · Shopify store manager</b><span>Canadian e-bike retailer. Short contract running the store day to day.</span></div>
+        <div class="store"><b>Pet products brand</b><span>Dropshipped dog toys, including a throw toy and a water sprinkler.</span></div>
+        <div class="store"><b>Skincare brand</b><span>Acne patches sold direct to consumers.</span></div>
+        <div class="store"><b>Apparel brand</b><span>My own clothing label.</span></div>
+        <div class="store"><b>More test stores</b><span>Smaller launches to test products and suppliers.</span></div>
+      </div>
+      <div class="did">
+        <h3>What I handled, end to end</h3>
+        <ul>
+          <li>Theme setup and customization</li>
+          <li>Product catalogue and inventory organization</li>
+          <li>Supplier and dropship fulfillment</li>
+          <li>Customer and order email flows</li>
+          <li>Checkout setup</li>
+          <li>Paid ads and product creative</li>
         </ul>
-        <div class="build-links"><a href="https://carlens.ca/tools" target="_blank" rel="noopener">Try it: carlens.ca/tools ↗</a><span>Code lives in the private CarLens repo</span></div>
-      </article>
-      <article class="build">
-        <div class="top"><span class="mono" style="color:var(--muted)">Nov 2026</span><span class="pill info">Open source</span></div>
-        <h3>gsc-striking-distance</h3>
-        <p>A Python tool that reads a Search Console export and ranks the pages closest to page one by the clicks they're missing. One file, no installs, no API keys.</p>
-        <ul class="specs">
-          <li>First run flagged <b>75</b> CarLens pages within reach of page one</li>
-          <li>Also flags weak click-through and AI-agent-style queries</li>
-        </ul>
-        <div class="build-links"><a href="https://github.com/Bermmm/gsc-striking-distance" target="_blank" rel="noopener">GitHub repo ↗</a><a href="https://github.com/Bermmm/gsc-striking-distance/blob/main/examples/carlens-report.md" target="_blank" rel="noopener">Example report ↗</a></div>
-      </article>
-      <article class="build">
-        <div class="top"><span class="mono" style="color:var(--muted)">Nov 2026</span><span class="pill flag">In progress</span></div>
-        <h3>Multi-agent listing-data pipeline</h3>
-        <p>Scraper and writer agents collecting 30 days of Kijiji used-car listings to measure local pricing and recurring scam patterns for CarLens content.</p>
-        <ul class="specs">
-          <li>No results yet. I'll publish findings, not raw listings</li>
-        </ul>
-        <div class="build-links"><span>Results after the 30-day run</span></div>
-      </article>
-      <article class="build">
-        <div class="top"><span class="mono" style="color:var(--muted)">Nov 2026</span><span class="pill info">Open source</span></div>
-        <h3>This site</h3>
-        <p>Plain HTML, CSS and a little JavaScript. The chart is drawn from weekly Search Console data, the theme follows your device, and broken links get their own report.</p>
-        <ul class="specs">
-          <li>No framework, no build step, hosted on Cloudflare Pages</li>
-        </ul>
-        <div class="build-links"><a href="https://github.com/Bermmm/bberm.work" target="_blank" rel="noopener">GitHub repo ↗</a><a href="/this-page-does-not-exist">See the 404 ↗</a></div>
-      </article>
+        <p>All of my own stores are closed now, so there are no live links or sales numbers to show.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="work">
+<section id="how">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="mono eyebrow-s">Other work</div>
-        <h2>Agency, in-house and client work.</h2>
-      </div>
-      <p>Before and alongside CarLens: websites, campaigns and outreach for real businesses, mostly in automotive and home services.</p>
+    <div class="head">
+      <h2>How I work</h2>
+      <p>The build is the middle of the job. The part companies remember is whether people still use it a month later.</p>
     </div>
-    <div class="work">
-      <article class="job">
-        <div class="top"><span class="mono" style="color:var(--muted)">Oct 2025 – now</span><span class="pill info">Freelance</span></div>
-        <h3>SEO / AEO consulting</h3>
-        <p class="role">GTA home-services businesses</p>
-        <ul>
-          <li>Sent 300+ personalized pitches to trades businesses, each with a custom landing-page mockup as the hook.</li>
-          <li>Response was low, so I prototyped GetSurfaced: a free audit that shows a business where it's missing from Google and AI answers, as a better opener.</li>
-        </ul>
-      </article>
-      <article class="job">
-        <div class="top"><span class="mono" style="color:var(--muted)">Sep 2025 – May 2026</span><span class="pill info">Agency</span></div>
-        <h3>Current Media</h3>
-        <p class="role">Web designer &amp; content producer · Waterloo</p>
-        <ul>
-          <li>Designed and built the agency's site: creative direction, identity, scroll animation, mobile-first.</li>
-          <li>Set up a Sanity CMS so non-technical staff publish work and case studies without a developer.</li>
-          <li>Produced and edited 4 promo videos for the site, social and client decks.</li>
-        </ul>
-      </article>
-      <article class="job">
-        <div class="top"><span class="mono" style="color:var(--muted)">Jun 2023 – Aug 2025</span><span class="pill info">In-house</span></div>
-        <h3>Zauber International Leasing</h3>
-        <p class="role">Digital marketing &amp; web coordinator · Vaughan · company has since closed</p>
-        <ul>
-          <li>Built and ran the WordPress site for a lead-gen auto leasing and finance business.</li>
-          <li>Ran 3 multi-platform campaigns with the sales team and tuned targeting for better leads.</li>
-          <li>Wrote the positioning and site copy that moved a referral-only business online.</li>
-        </ul>
-      </article>
+    <div class="how">
+      <div class="step"><div class="dotrow"><i></i><em></em></div><h3>Map the manual process</h3><p>Sit with whoever does the work and write down every step, tool and decision.</p></div>
+      <div class="step"><div class="dotrow"><i></i><em></em></div><h3>Build with a person in charge</h3><p>Automate the repetitive steps; anything customer-facing waits for approval.</p></div>
+      <div class="step"><div class="dotrow"><i></i><em></em></div><h3>Measure it</h3><p>Time saved, cost per run and what fails, so the result is a number, not a feeling.</p></div>
+      <div class="step"><div class="dotrow"><i></i><em></em></div><h3>Hand it off</h3><p>A README, a runbook for when it breaks, and a walkthrough for the team.</p></div>
     </div>
   </div>
 </section>
 
-<section id="experience">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <div class="mono eyebrow-s">History</div>
-        <h2 style="font-size:clamp(30px,3.6vw,44px);font-weight:500;letter-spacing:-0.04em;line-height:1.06;margin:14px 0 28px">Service record</h2>
-        <ol class="timeline" reversed>
-          <li><span class="when">Feb 2025 – now</span><div><b>CarLens · Founder, product &amp; growth</b><span>Built and marketed a used-car listing checker for Canadian buyers.</span></div></li>
-          <li><span class="when">Oct 2025 – now</span><div><b>Freelance · SEO / AEO consultant</b><span>Local search and AI visibility for GTA trades.</span></div></li>
-          <li><span class="when">Sep 2025 – May 2026</span><div><b>Current Media · Web designer &amp; content producer</b><span>Agency site, CMS and video.</span></div></li>
-          <li><span class="when">Jun 2023 – Aug 2025</span><div><b>Zauber International Leasing · Digital marketing &amp; web</b><span>Website, campaigns and brand copy.</span></div></li>
-          <li><span class="when">Jun 2026</span><div><b>Conestoga College · Advertising &amp; Marketing Communications</b><span>Certificate</span></div></li>
-          <li><span class="when">Sep – Oct 2026</span><div><b>Google Ads Search · Google Analytics · HubSpot Inbound</b><span>Certifications</span></div></li>
-        </ol>
-      </div>
-      <div class="toolset">
-        <div>
-          <h3 class="mono" style="color:var(--muted)">Marketing</h3>
-          <div class="chips"><span>Meta Ads</span><span>Google Ads (Search)</span><span>SEO</span><span>Programmatic SEO</span><span>AEO / GEO</span><span>Search Console</span><span>GA4</span><span>Klaviyo</span><span>Landing-page CRO</span><span>Copywriting</span><span>Short-form video</span></div>
-        </div>
-        <div>
-          <h3 class="mono" style="color:var(--muted)">Build</h3>
-          <div class="chips"><span>Claude Code</span><span>Python (AI-assisted)</span><span>React / TypeScript</span><span>HTML / CSS</span><span>GitHub</span><span>Cloudflare</span><span>WordPress</span><span>Shopify</span><span>Sanity CMS</span><span>Premiere Pro</span></div>
-        </div>
-        <div class="how">
-          <h3 class="mono" style="color:var(--muted);margin-bottom:2px">How I work</h3>
-          <p><strong>I don't wait on a developer.</strong> If a landing page needs a new section or a fix, I ship it the same day with Claude Code, then check the numbers.</p>
-          <p><strong>I'd rather show a weak number than hide it.</strong> Reach isn't revenue, and impressions aren't clicks. I'll tell you which one we're looking at.</p>
-        </div>
-      </div>
+<section id="background">
+  <div class="wrap bg2">
+    <div>
+      <div class="head" style="grid-template-columns:1fr;margin-bottom:20px"><h2>Background</h2></div>
+      <ol class="timeline">
+        <li><span class="w">Feb 2025 – now</span><div><b>CarLens · Founder &amp; builder</b><span>AI used-car listing analyzer for Canadian buyers.</span></div></li>
+        <li><span class="w">Oct 2025 – now</span><div><b>Freelance · web, SEO &amp; AI search</b><span>Prototyped GetSurfaced, an AI-visibility audit tool.</span></div></li>
+        <li><span class="w">Sep 2025 – May 2026</span><div><b>Current Media · web designer</b><span>Agency site and Sanity CMS integration.</span></div></li>
+        <li><span class="w">Jun 2023 – Aug 2025</span><div><b>Zauber International Leasing · digital &amp; web</b><span>WordPress lead-gen site and campaigns.</span></div></li>
+        <li><span class="w">Jun 2026</span><div><b>Conestoga College</b><span>Advertising &amp; Marketing Communications certificate.</span></div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="tools"><h3>AI &amp; automation</h3><div class="tags"><span>LLM APIs</span><span>Structured outputs</span><span>AI agents</span><span>n8n</span><span>REST APIs</span><span>Web scraping</span><span>Data pipelines</span><span>Automated tests</span><span>Claude Code</span></div></div>
+      <div class="tools"><h3>Code &amp; platforms</h3><div class="tags"><span>Python</span><span>TypeScript / React</span><span>HTML / CSS</span><span>Shopify</span><span>GitHub</span><span>Cloudflare</span><span>Sanity CMS</span><span>WordPress</span></div></div>
+      <div class="tools"><h3>Business</h3><div class="tags"><span>SEO / AEO</span><span>GA4</span><span>Search Console</span><span>Meta Ads</span><span>Copywriting</span></div></div>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="mono eyebrow-s">Next step</div>
-    <h2 style="margin-top:16px">Hiring for growth or AI automation?<br><em>Let's talk.</em></h2>
-    <p>I'm open to growth marketing, SEO, GTM engineering and AI automation roles in Waterloo, the GTA or remote. Pick the resume that fits the role. Email is the fastest way to reach me.</p>
-    <div class="email-line" style="margin-top:28px;font-size:16px"><code id="email-foot" style="font-size:17px;padding:8px 12px">braydenb945@gmail.com</code><button class="copy" type="button" data-copy="email-foot">Copy email</button></div>
-    <div class="links" id="resumes">
-      <a class="btn solid" href="Brayden_Berman_Resume_Growth.pdf" target="_blank" rel="noopener">Resume · Growth marketing</a>
-      <a class="btn solid" href="Brayden_Berman_Resume_AI_Automation.pdf" target="_blank" rel="noopener">Resume · AI automation</a>
-    </div>
-    <div class="links" style="margin-top:10px">
-      <a class="btn" href="mailto:braydenb945@gmail.com">Email me</a>
+    <h2>Have a process that eats hours every week?</h2>
+    <p>I'm looking for AI implementation, automation and Shopify roles in Waterloo, the GTA or remote. Email is the fastest way to reach me.</p>
+    <div class="email" style="margin-top:24px"><code id="em2">braydenb945@gmail.com</code><button class="copy" type="button" data-copy="em2">Copy email</button></div>
+    <div class="ctas">
+      <a class="btn solid" href="Brayden_Berman_Resume_AI_Implementation.pdf" target="_blank" rel="noopener">AI implementation resume</a>
+      <a class="btn" href="Brayden_Berman_Resume.pdf" target="_blank" rel="noopener">Marketing &amp; e-commerce resume</a>
       <a class="btn" href="https://www.linkedin.com/in/brayden-berman-907437337" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/Bermmm" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://carlens.ca" target="_blank" rel="noopener">carlens.ca</a>
     </div>
   </div>
 </section>
 </main>
-
-<footer>
-  <div class="wrap mono"><span>Brayden Berman · Waterloo, ON</span><span>Built with Claude Code · Hosted on Cloudflare</span></div>
-</footer>
+<footer><div class="wrap"><span>Brayden Berman · Waterloo, ON</span><span>Built with Claude Code · hosted on Cloudflare</span></div></footer>
 
 <script>
-(function () {
-  var ns = "http://www.w3.org/2000/svg";
-  function el(tag, attrs, text) { var e = document.createElementNS(ns, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+{
+  const nodes = [
+    { id: "a", ic: "⇣", bg: "#22303b", fg: "#6cc4ff", t: "New order", s: "Shopify webhook", io: "orders/create · #1042 · 2 items", dur: "0.1s" },
+    { id: "b", ic: "AI", bg: "#22264a", fg: "#9aa6ff", t: "Check risk", s: "Claude API", io: "risk: low · billing matches shipping", dur: "1.9s" },
+    { id: "c", ic: "#", bg: "#2a2a1c", fg: "#e8c55a", t: "Tag order", s: "Shopify Admin API", io: "tags: low-risk, ship-today", dur: "0.4s" },
+    { id: "d", ic: "▤", bg: "#1f3029", fg: "#5bd3a2", t: "Check stock", s: "Inventory levels", io: "throw toy: 6 left · below 10", dur: "0.3s" },
+    { id: "e", ic: "✉", bg: "#3a2420", fg: "#ff9070", t: "Draft email", s: "Gmail · you approve", io: "shipping update saved as draft", dur: "1.2s" },
+    { id: "f", ic: "⚑", bg: "#2b2b2b", fg: "#cccccc", t: "Alert team", s: "Slack", io: "#ops: reorder throw toy", dur: "0.2s" }
+  ];
+  const logs = [
+    ["ok", "trigger", "orders/create · order #1042 · $48.97"],
+    ["ai", "claude", "risk=low · \"billing and shipping match, returning customer\""],
+    ["ok", "shopify", "PUT /orders/1042 · tags added · 200 OK"],
+    ["warn", "stock", "throw toy at 6 units · reorder point is 10"],
+    ["ai", "claude", "drafted shipping email · waiting for approval"],
+    ["ok", "slack", "posted to #ops · run done in 4.1s"]
+  ];
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const flow = document.getElementById("flow");
+  const wires = document.getElementById("wires");
+  const log = document.getElementById("log");
+  const runBtn = document.getElementById("run");
+  flow.insertAdjacentHTML("beforeend", nodes.map(n =>
+    `<div class="node" id="n-${n.id}" style="grid-area:${n.id}" data-s="done"><div class="h"><span class="ic" style="background:${n.bg};color:${n.fg}">${esc(n.ic)}</span><div><b>${esc(n.t)}</b><small>${esc(n.s)}</small></div><span class="st">✓ ${esc(n.dur)}</span></div><div class="io">${esc(n.io)}</div></div>`).join(""));
+  const times = ["16:04:01.12", "16:04:03.05", "16:04:03.48", "16:04:03.79", "16:04:05.01", "16:04:05.22"];
+  const logLine = i => `<div><span class="t">${times[i]}</span><span class="k ${logs[i][0]}">${esc(logs[i][1])}</span>${esc(logs[i][2])}</div>`;
+  const logHead = `<div class="hd"><span>Run log · sample data</span><span>run #0042</span></div>`;
+  log.innerHTML = logHead + logs.map((_, i) => logLine(i)).join("");
 
-  // Weekly Search Console impressions for carlens.ca, Sunday–Saturday weeks, Aug 2 – Nov 14 2026: [week start, impressions, clicks]
-  var weeks = [["Aug 2",536,3],["Aug 9",264,1],["Aug 16",431,2],["Aug 23",472,7],["Aug 30",400,4],["Sep 6",438,2],["Sep 13",567,2],["Sep 20",630,6],["Sep 27",566,3],["Oct 4",493,4],["Oct 11",574,2],["Oct 18",611,2],["Oct 25",500,3],["Nov 1",865,7],["Nov 8",1410,7]];
-  var LAUNCH = 13; // week of Nov 1; calculators went live Wed Nov 4
-  (function () {
-    var W = 960, H = 360, L = 52, R = 20, T = 30, B = 34, iw = W - L - R, ih = H - T - B;
-    var n = weeks.length, step = iw / n, bw = step * 0.6, max = 1500;
-    var y = function (v) { return T + ih - (v / max) * ih; };
-    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, "aria-hidden": "true" });
-    [0, 500, 1000, 1500].forEach(function (v) {
-      svg.appendChild(el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--line)", "stroke-width": 1, fill: "none" }));
-      svg.appendChild(el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, v.toLocaleString("en-CA")));
-    });
-    weeks.forEach(function (w, i) {
-      var x = L + i * step + (step - bw) / 2, after = i >= LAUNCH;
-      svg.appendChild(el("rect", { x: x, y: y(w[1]), width: bw, height: T + ih - y(w[1]), rx: 3, fill: after ? "var(--blue)" : "var(--chart-bar)" }));
-      if (after) svg.appendChild(el("text", { x: x + bw / 2, y: y(w[1]) - 8, "text-anchor": "middle", class: "lbl" }, w[1].toLocaleString("en-CA")));
-      if (i % 2 === 0 || i === n - 1) svg.appendChild(el("text", { x: L + i * step + step / 2, y: H - 10, "text-anchor": "middle" }, w[0]));
-    });
-    // bracket over Aug–Oct
-    var bx0 = L + step * 0.2, bx1 = L + LAUNCH * step - step * 0.2, by = y(860);
-    svg.appendChild(el("path", { d: "M" + bx0 + " " + (by + 8) + " V" + by + " H" + bx1 + " V" + (by + 8), fill: "none", stroke: "var(--muted)", "stroke-width": 1.5 }));
-    svg.appendChild(el("text", { x: (bx0 + bx1) / 2, y: by - 10, "text-anchor": "middle", class: "lbl" }, "Aug–Oct: average position climbs from 26 to 12"));
-    // launch marker (Wed Nov 4 = 3.5 days into the week)
-    var lx = L + (LAUNCH + 3.5 / 7) * step;
-    svg.appendChild(el("line", { x1: lx, x2: lx, y1: y(1500), y2: y(weeks[LAUNCH][1]) - 26, stroke: "var(--blue)", "stroke-width": 2, "stroke-dasharray": "4 4", fill: "none" }));
-    svg.appendChild(el("text", { x: lx - 8, y: y(1500) + 14, "text-anchor": "end", class: "lbl" }, "Calculators live · Nov 4"));
-    var wrap = document.getElementById("chart");
-    wrap.appendChild(svg);
-    wrap.scrollLeft = wrap.scrollWidth;
-  })();
+  const drawWires = () => {
+    const box = flow.getBoundingClientRect();
+    let out = "";
+    for (let i = 0; i < nodes.length - 1; i++) {
+      const A = document.getElementById("n-" + nodes[i].id).getBoundingClientRect();
+      const B = document.getElementById("n-" + nodes[i + 1].id).getBoundingClientRect();
+      const st = document.getElementById("n-" + nodes[i + 1].id).dataset.s;
+      const col = st === "done" ? "var(--ok)" : st === "running" ? "var(--ai)" : "var(--line)";
+      const dash = st === "running" ? ' stroke-dasharray="6 6"' : "";
+      let d;
+      if (Math.abs((A.top + A.bottom) / 2 - (B.top + B.bottom) / 2) < 10) {
+        const y = (A.top + A.bottom) / 2 - box.top;
+        const x1 = (B.left > A.left ? A.right : A.left) - box.left;
+        const x2 = (B.left > A.left ? B.left : B.right) - box.left;
+        d = `M${x1} ${y} H${x2}`;
+      } else {
+        const x1 = (A.left + A.right) / 2 - box.left, y1 = A.bottom - box.top;
+        const x2 = (B.left + B.right) / 2 - box.left, y2 = B.top - box.top;
+        const my = (y1 + y2) / 2;
+        d = `M${x1} ${y1} C${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`;
+      }
+      out += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2"${dash}/>`;
+    }
+    wires.innerHTML = out;
+  };
+  const wireObs = new ResizeObserver(drawWires);
+  wireObs.observe(flow);
 
-  // re-run the scan
-  var report = document.getElementById("report");
-  function scan() { report.classList.remove("scanning"); void report.offsetWidth; report.classList.add("scanning"); }
-  document.getElementById("rescan").addEventListener("click", scan);
-  setTimeout(scan, 350);
-
-  // copy buttons
-  document.querySelectorAll("[data-copy]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var node = document.getElementById(btn.getAttribute("data-copy"));
-      var text = node.textContent.trim(), orig = btn.textContent;
-      function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = orig; }, 1600); }
-      function fallback() { var r = document.createRange(); r.selectNodeContents(node); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected, press Ctrl+C"; setTimeout(function () { btn.textContent = orig; }, 2200); }
-      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
-    });
+  const setState = (i, s) => {
+    const el = document.getElementById("n-" + nodes[i].id);
+    el.dataset.s = s;
+    el.querySelector(".st").textContent = s === "done" ? "✓ " + nodes[i].dur : s === "running" ? "● running" : "waiting";
+  };
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  runBtn.addEventListener("click", async () => {
+    runBtn.disabled = true;
+    nodes.forEach((_, i) => setState(i, "wait"));
+    log.innerHTML = logHead;
+    drawWires();
+    for (let i = 0; i < nodes.length; i++) {
+      setState(i, "running"); drawWires();
+      await wait(i === 1 || i === 4 ? 1100 : 550);
+      setState(i, "done"); drawWires();
+      log.insertAdjacentHTML("beforeend", logLine(i));
+    }
+    runBtn.disabled = false;
   });
-})();
+
+  const builds = [
+    { st: "live", stl: "Live", t: "CarLens AI listing analyzer", d: "Paste a Canadian used-car listing and get a structured report: price check, red flags, questions to ask, a negotiation script and a 5-year cost.",
+      r: [["listing URL"], ["scrape"], ["NHTSA recall API"], ["LLM analysis", "ai"], ["JSON report"]], sp: [["Stack", "LLM API · REST APIs · scraping"]],
+      l: [["carlens.ca", "https://carlens.ca"]] },
+    { st: "oss", stl: "Open source", t: "canadian-car-calculator", d: "Seven car-cost calculators for Canadian buyers, backed by a script that downloads and converts official government fuel data.",
+      r: [["NRCan CSVs"], ["data script"], ["JSON lookup"], ["7 calculators"]], sp: [["12K+", "fuel ratings"], ["322", "automated tests"], ["2.3×", "daily search impressions after launch"]],
+      l: [["GitHub repo", "https://github.com/Bermmm/canadian-car-calculator"], ["Try it", "https://carlens.ca/tools"]] },
+    { st: "wip", stl: "In progress", t: "job-autopilot", d: "A local-first agent that finds new job postings, scores fit with a reason for each score, drafts cover letters only from facts on my resume and tracks every application.",
+      r: [["job postings"], ["fit score + reason", "ai"], ["cover letter draft", "ai"], ["I approve", "you"], ["tracker"]], sp: [["Rule", "nothing is sent without my approval"]],
+      l: [["GitHub repo", "https://github.com/Bermmm/job-autopilot"]] },
+    { st: "wip", stl: "In progress", t: "ai-search-visibility-index", d: "A weekly index of which brands AI assistants recommend for Canada-first questions, with the raw answers and the method published openly.",
+      r: [["fixed questions"], ["AI assistants", "ai"], ["raw answers saved"], ["brand counts"]], sp: [["Schedule", "weekly"], ["Data", "open"]],
+      l: [["GitHub repo", "https://github.com/Bermmm/ai-search-visibility-index"]] },
+    { st: "oss", stl: "Open source", t: "gsc-striking-distance", d: "Turns a Google Search Console export into a ranked list of pages that are close to page one, sorted by the clicks they're missing.",
+      r: [["GSC export"], ["Python CLI"], ["ranked fix list"]], sp: [["One file", "no installs, no API keys"]],
+      l: [["GitHub repo", "https://github.com/Bermmm/gsc-striking-distance"]] },
+    { st: "wip", stl: "In progress", t: "shopify-order-flow", d: "The workflow in the hero: new Shopify orders checked for risk, tagged, stock-checked and answered with a drafted email, in n8n.",
+      r: [["order webhook"], ["risk check", "ai"], ["tag + stock"], ["email draft", "ai"], ["I approve", "you"]], sp: [["Built in", "n8n · Claude · Shopify Admin API"]],
+      l: [["See it run", "#top"]] }
+  ];
+  document.getElementById("buildlist").innerHTML = builds.map(b => `
+    <article class="build">
+      <div class="top"><h3>${esc(b.t)}</h3><span class="pill ${b.st}">${esc(b.stl)}</span></div>
+      <p>${esc(b.d)}</p>
+      <div class="route">${b.r.map((x, i) => (i ? "<i>→</i>" : "") + `<span class="${x[1] || ""}">${esc(x[0])}</span>`).join("")}</div>
+      <div class="specs">${b.sp.map(s => `<span><b>${esc(s[0])}</b> ${esc(s[1])}</span>`).join("")}</div>
+      <div class="links">${b.l.map(x => `<a href="${esc(x[1])}"${x[1].startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${esc(x[0])} ${x[1].startsWith("#") ? "↑" : "↗"}</a>`).join("")}</div>
+    </article>`).join("");
+
+  document.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("click", () => {
+    const node = document.getElementById(btn.dataset.copy), orig = btn.textContent;
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = orig, 1600); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(node); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected"; setTimeout(() => btn.textContent = orig, 1600); };
+    try { navigator.clipboard.writeText(node.textContent.trim()).then(done, fallback); } catch (e) { fallback(); }
+  }));
+}
 </script>
 </body>
 </html>
