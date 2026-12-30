@@ -1,0 +1,23 @@
+# Brayden Berman
+
+> AI implementation and Shopify operations. Builds AI workflows and automations for e-commerce and business operations, with a person approving anything customers see. Running Shopify stores since 2022. Waterloo and the GTA, Ontario, Canada. Looking for a long-term, full-time role in AI implementation, business automation or Shopify operations.
+
+## Verified highlights (sources and dates on the site)
+
+- CarLens (carlens.ca): live AI product, built and run solo since Feb 2025. One used-car listing URL in, one structured report out, fully automated per report: LLM with fixed JSON output, NHTSA recall API, append-only listing history, and fallbacks at each outside step (rule-based parser if AI extraction fails; "not checked" instead of "no recalls" when the recall lookup is down).
+- Canadian vehicle data pipeline (open source, TypeScript): turns 12,261 official NRCan fuel ratings (11,031 gas and diesel, 1,230 electric) into a lookup for 7 car-cost calculators; 31 tests against hand-worked examples.
+- CarLens search: average Google position improved from about 26 to 12 (Aug to Oct 2026); daily search impressions about 3x in December vs October 2026 (Google Search Console).
+- Shopify: own stores since 2022 (pet products, skincare, apparel) run end to end, plus a May 2026 contract managing the Shopify store for EZrides.ca.
+- In progress: Shopify order automation in n8n (risk check, tagging, stock check, email draft with human approval). Not yet run on real orders.
+
+## Links
+
+- [Portfolio](https://bberm.work/)
+- [AI implementation resume](https://bberm.work/Brayden_Berman_Resume_AI_Implementation.pdf)
+- [Shopify and e-commerce resume](https://bberm.work/Brayden_Berman_Resume_Shopify_Ecommerce.pdf)
+- [GitHub](https://github.com/Bermmm)
+- [canadian-car-calculator](https://github.com/Bermmm/canadian-car-calculator)
+- [gsc-striking-distance](https://github.com/Bermmm/gsc-striking-distance)
+- [LinkedIn](https://www.linkedin.com/in/brayden-berman-907437337)
+
+Contact: braydenb945@gmail.com

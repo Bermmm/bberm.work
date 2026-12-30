@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Brayden Berman</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--line:#2c2d33;--ink:#ededea;--muted:#9a9ba3;--dim:#6b6c74;--accent:#8b97ff}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Geist",ui-sans-serif,system-ui,sans-serif;display:grid;place-items:center;padding:32px max(24px,env(safe-area-inset-left,0px))}
+main{max-width:560px;width:100%}
+.path{font:14px "Geist Mono",ui-monospace,monospace;color:var(--dim);overflow-wrap:anywhere}
+h1{font-size:clamp(40px,8vw,64px);font-weight:500;letter-spacing:-.05em;line-height:1;margin:14px 0 0}
+p{color:var(--muted);margin:16px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+a:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <div class="path" id="path">404</div>
+  <h1>Listing not found.</h1>
+  <p>There's nothing at this address. The link may be old, or there may be a typo.</p>
+  <div class="links"><a href="/">Back to bberm.work</a><a href="/#carlens">CarLens case study</a><a href="/#contact">Resumes</a></div>
+</main>
+<script>{try{const p=location.pathname;if(p&&p!=="/"&&!p.endsWith("404.html"))document.getElementById("path").textContent="404 · "+location.host+p}catch(e){}}</script>
+</body>
+</html>
