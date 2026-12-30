@@ -11,7 +11,7 @@ Personal site of **Brayden Berman**: AI implementation and automation, and Shopi
 - **CarLens case study.** A live AI product I built and run: one listing URL in, one structured report out. Problem, implementation, technical decisions, challenges, measured results and lessons.
 - **Canadian vehicle data pipeline.** The open-source package ([canadian-car-calculator](https://github.com/Bermmm/canadian-car-calculator)) that turns 12,261 official NRCan fuel ratings into a lookup for seven calculators.
 - **Shopify order automation.** An implementation project in progress, with a clear line between what is designed and what runs.
-- **Smaller tools and experiments**, experience, and two resume versions (AI implementation, Shopify and e-commerce).
+- **How I build automations**, open-source tools, experience, and two resume versions (AI implementation, Shopify and e-commerce).
 
 Every number on the site names its source and date range. Nothing on it is simulated.
 
@@ -34,6 +34,7 @@ Brayden_Berman_Resume_AI_Implementation.pdf
 Brayden_Berman_Resume_Shopify_Ecommerce.pdf
 og-cover.png                                social preview image
 _redirects                                  old resume URLs → current files
+llms.txt                                    plain-text summary for AI readers
 favicon.ico, favicon-48.png, apple-touch-icon.png, icon-512.png
 sitemap.xml, robots.txt
 ```
