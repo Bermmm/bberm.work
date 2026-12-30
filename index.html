@@ -235,14 +235,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <section id="carlens">
   <div class="wrap">
     <div class="sec-title">
-      <div><p class="kick">Case study · Feb 2025 to now</p><h2>CarLens: an AI listing analyzer I built and run</h2></div>
-      <p>Paste a Canadian used-car listing, get a structured report: price check, red flags, questions to ask and a negotiation plan.</p>
+      <div><p class="kick">Case study · Feb 2025 to now</p><h2>CarLens: an AI car research tool I built and run</h2></div>
+      <p>Paste a used-car listing and get a structured report: red flags, recalls, questions to ask and negotiation points. Guides and calculators cover the rest of the purchase.</p>
     </div>
 
     <figure class="shot">
       <div class="bar"><i></i><i></i><i></i><span>carlens.ca</span></div>
-      <img src="assets/carlens-live.webp" width="1660" height="856" alt="CarLens homepage with a box to paste a used-car listing and a sample report." loading="lazy">
-      <figcaption>The live homepage. Paste a listing URL and the report is generated in one step, with no account needed first.</figcaption>
+      <img src="assets/carlens-home.webp" width="1920" height="1085" alt="CarLens homepage: Research your next car with real data, with a search box and links to car guides, calculators and the listing checker." loading="lazy">
+      <figcaption>The live homepage, December 2026. Search covers the car guides, recalls and cost tools. “Check a listing” opens the AI report, and the first one needs no account.</figcaption>
     </figure>
 
     <figure class="video" hidden data-video>
@@ -251,13 +251,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
     </figure>
 
     <div class="rows">
-      <div class="row"><h3>Problem</h3><div class="body"><p>Buyers on Kijiji, AutoTrader and Facebook Marketplace have no quick way to check whether a price is fair, whether the car has open recalls, or what to ask the seller before they message them.</p></div></div>
+      <div class="row"><h3>Problem</h3><div class="body"><p>Buyers on Kijiji, AutoTrader and Facebook Marketplace have no quick way to see what an ad claims without proof, what it leaves out, which recalls apply to that model year, or what to ask before they message the seller.</p></div></div>
       <div class="row"><h3>What I built</h3><div class="body">
         <p>A pipeline that turns one listing URL into one saved report:</p>
         <ul>
           <li>Reads the listing and pulls out VIN, year, make, model, price and mileage.</li>
           <li>Looks up recalls through the NHTSA API. Comparable-listing pricing is built, with caching and retries, but switched off until there is a licensed data source.</li>
-          <li>Sends the listing and that data to an LLM, which returns a fixed JSON structure: score, verdict, price gap, severity-tagged red flags, questions to ask, a negotiation plan and a 5-year cost estimate.</li>
+          <li>Sends the listing and that data to an LLM, which returns a fixed JSON structure: score, verdict, severity-tagged red flags, questions to ask, negotiation points and a 5-year cost estimate.</li>
+          <li>Adds Canadian recalls to 254 model-year guides, from Transport Canada's open data.</li>
           <li>Stores every observation of a listing, so price and mileage changes can be tracked over time.</li>
         </ul>
         <div class="tags"><span>LLM API</span><span>REST APIs</span><span>Web scraping</span><span>Structured JSON output</span><span>Claude Code</span></div>
@@ -271,8 +272,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
       </ul></div></div>
       <div class="row"><h3>Challenges and decisions</h3><div class="body"><ul>
         <li><strong>Onboarding friction.</strong> Sign-ups weren't turning into first scans, so I removed the sign-up wall and made the first report one step.</li>
-        <li><strong>Data licensing.</strong> Comparable listings were expensive to pull at volume, and AutoTrader's terms don't allow automated collection, so I switched that feature off rather than run it anyway.</li>
-        <li><strong>Data gaps.</strong> NHTSA is a US database, so recall results for Canadian VINs can be incomplete, and the vehicle-history provider shut down. Both are known limits I track instead of papering over.</li>
+        <li><strong>Data licensing.</strong> Comparable listings were expensive to pull at volume, and AutoTrader's terms don't allow automated collection, so I switched that feature off. Without that data, reports are blocked from calling a car a good or bad deal.</li>
+        <li><strong>Data gaps.</strong> NHTSA is a US database, so I added Transport Canada recalls to the guides. Listing reports still use NHTSA. The vehicle-history provider shut down, so reports mark history as not checked.</li>
       </ul></div></div>
       <div class="row"><h3>Results</h3><div class="body">
         <div class="metrics">

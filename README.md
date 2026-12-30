@@ -27,7 +27,7 @@ Every number on the site names its source and date range. Nothing on it is simul
 ```
 index.html                                  the site
 404.html                                    not-found page
-assets/carlens-live.webp                    CarLens homepage screenshot
+assets/carlens-home.webp                    CarLens homepage screenshot
 assets/portrait.jpg                         portrait (add this file; the site shows initials until it exists)
 assets/video/carlens-demo.mp4               demo video (optional; hidden until it exists)
 Brayden_Berman_Resume_AI_Implementation.pdf
